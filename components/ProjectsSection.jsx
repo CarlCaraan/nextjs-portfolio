@@ -218,9 +218,10 @@ function ProjectsSection() {
             xl:pr-5 xl:w-1/2 xl:text-[1.25vw] xl:leading-normal lg:text-base lg:leading-normal sm:text-lg
             dark:text-grayLightest"
           >
-            Ever since <u>I challenge myself</u> to create a different project,
-            I always enjoyed web development. Here are some of the projects I
-            worked on both <u>in</u> and <u>outside of my studies</u>.
+            A selection of projects showcasing how I adapt to client needs and
+            solve real-world problems through web applications. The results
+            include systems for managing bookings, registrations, and school
+            information, designed to support more efficient workflows.
           </p>
         </div>
         {/* End Heading */}

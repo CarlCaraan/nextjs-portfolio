@@ -34,6 +34,10 @@ import codex from "../../public/images/about/codex.svg";
 import antigravity from "../../public/images/about/antigravity.svg";
 import gemini from "../../public/images/about/gemini.svg";
 import githubCopilot from "../../public/images/about/githubcopilot.svg";
+import python from "../../public/images/about/python.svg";
+import fastapi from "../../public/images/about/fastapi.svg";
+import postgresql from "../../public/images/about/postgresql.svg";
+import ollama from "../../public/images/about/ollama.svg";
 
 const skillGroups = [
   {
@@ -46,6 +50,8 @@ const skillGroups = [
       [".NET", asp],
       ["C#", csharp],
       ["Angular", angular, true],
+      ["Python", python, true],
+      ["FastAPI", fastapi, true],
     ],
   },
   {
@@ -73,6 +79,7 @@ const skillGroups = [
       ["Firebase", firebase],
       ["MySQL", mysql],
       ["SQL Server", sqlserver],
+      ["PostgreSQL", postgresql, true],
     ],
   },
   {
@@ -98,6 +105,7 @@ const skillGroups = [
       ["Antigravity", antigravity, true],
       ["Gemini", gemini, true],
       ["GitHub Copilot", githubCopilot, true],
+      ["Ollama", ollama, true],
     ],
   },
 ];
@@ -140,11 +148,12 @@ function SkillsSection({ props }) {
               xl:off-hyphen sm:text-xl lg:text-2xl
               dark:text-white"
             >
-              I build and maintain enterprise web applications with .NET,
-              Angular, and SQL Server. My work spans system design, REST API
-              development, database optimization, and Azure deployments. I use
-              GitHub for version control and CI/CD and AI tools to support
-              software development.
+              I build enterprise web applications and integrate AI capabilities
+              to solve real-world problems. My work combines .NET, Angular, and
+              SQL Server with Python, FastAPI, and LLM integration. From system
+              design and API development to database optimization, Azure
+              deployments, and CI/CD, I focus on delivering reliable software
+              that supports efficient workflows.
             </div>
             {/* End Heading Text */}
           </div>

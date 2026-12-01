@@ -50,6 +50,36 @@ function ProfileSection({ props }) {
 
                 {/* Start Inner Flex Container */}
                 <div className="flex-col space-y-8 mt-12">
+                  <div className="flex">
+                    <div className="basis-2/5 text-base text-black sm:text-xl dark:text-white">
+                      Areas of Expertise
+                    </div>
+                    <div className="basis-3/5 text-sm text-grayLight flex flex-col gap-2 sm:text-xl dark:text-grayLightest">
+                      <span>LLM integration and API development with Python and FastAPI</span>
+                      <span>Enterprise application development with .NET and Angular</span>
+                      <span>Azure deployments and CI/CD with GitHub Actions</span>
+                      <span>REST APIs, SQL Server optimization, and reporting</span>
+                      <span>Requirements analysis and production support</span>
+                    </div>
+                  </div>
+                  <div className="flex">
+                    <div className="basis-2/5 text-base text-black sm:text-xl dark:text-white">
+                      Interests
+                    </div>
+                    <div className="basis-3/5 text-sm text-grayLight flex flex-col gap-2 sm:text-xl dark:text-grayLightest">
+                      <span>Software architecture and process automation</span>
+                      <span>AI-assisted software development</span>
+                      <span>AI Automation workflows</span>
+                      <span>Stock market analysis and trading</span>
+                    </div>
+                  </div>
+                  <div className="flex">
+                    <div className="basis-2/5 text-base text-black sm:text-xl dark:text-white">Education</div>
+                    <div className="basis-3/5 text-sm text-grayLight sm:text-xl dark:text-grayLightest">
+                      Bachelor of Science in Information Technology <br />
+                      Laguna State Polytechnic University
+                    </div>
+                  </div>
                   {/* Item 1 */}
                   <div className="flex">
                     <div
@@ -82,64 +112,6 @@ function ProfileSection({ props }) {
                       dark:text-grayLightest"
                     >
                       Santa Cruz, Laguna
-                    </div>
-                  </div>
-                  {/* Item 3 */}
-                  <div className="flex">
-                    <div
-                      className="basis-2/5 text-base text-black 
-                      sm:text-xl
-                      dark:text-white"
-                    >
-                      Education
-                    </div>
-                    <div
-                      className="basis-3/5 text-sm text-grayLight
-                      sm:text-xl
-                      dark:text-grayLightest"
-                    >
-                      Bachelor of Science in Information Technology <br />
-                        Laguna State Polytechnic University
-                    </div>
-                  </div>
-                  {/* Item 4 */}
-                  <div className="flex">
-                    <div
-                      className="basis-2/5 text-base text-black 
-                      sm:text-xl
-                      dark:text-white"
-                    >
-                      Interests
-                    </div>
-                    <div
-                      className="basis-3/5 text-sm text-grayLight flex flex-col gap-2
-                      sm:text-xl
-                      dark:text-grayLightest"
-                    >
-                      <span>Software architecture and process automation</span>
-                      <span>AI-assisted software development</span>
-                      <span>AI Automation workflows</span>
-                      <span>Stock market analysis and trading</span>
-                      </div>
-                  </div>
-                  {/* Item 5 */}
-                  <div className="flex">
-                    <div
-                      className="basis-2/5 text-base text-black 
-                      sm:text-xl
-                      dark:text-white"
-                    >
-                      Areas of Expertise
-                    </div>
-                    <div
-                      className="basis-3/5 text-sm text-grayLight flex flex-col gap-2
-                      sm:text-xl
-                      dark:text-grayLightest"
-                    >
-                      <span>Enterprise application development with .NET and Angular</span>
-                      <span>REST APIs, SQL Server optimization, and reporting</span>
-                      <span>Azure deployments and CI/CD with GitHub Actions</span>
-                      <span>Requirements analysis and production support</span>
                     </div>
                   </div>
                 </div>
