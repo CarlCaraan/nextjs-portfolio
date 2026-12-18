@@ -6,7 +6,7 @@ import AboutHeading from "./AboutHeading";
 
 // Images
 // import UserImage from "../../public/images/userbg.png";
-import CarlPNG from "../../public/images/carl_png.png";
+import CarlPNG from "../../public/images/avatar.png";
 
 function ProfileSection({ props }) {
   return (

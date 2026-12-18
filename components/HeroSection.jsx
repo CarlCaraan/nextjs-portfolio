@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import CarlPNG from "../public/images/carl_png.png";
+import CarlPNG from "../public/images/avatar_nobg.png";
 
 function HeroSection() {
   const handleDiscoverClick = (e) => {

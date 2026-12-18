@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CarlPNG from "../public/images/carl_png.png";
+import CarlPNG from "../public/images/avatar.png";
 
 function ContactSection() {
   return (
