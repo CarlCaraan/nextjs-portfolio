@@ -3,12 +3,30 @@ import Image from "next/image";
 import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 
 // Images
-import marketdeskDesktop from "../public/images/landing_page/marketdesk-desktop.png";
-import marketdeskPhone from "../public/images/landing_page/marketdesk-phone.png";
+import cloakDesktopLogin from "../public/images/landing_page/cloak-desktop-login.png";
 import cloakDesktop from "../public/images/landing_page/cloak-desktop.png";
+import cloakDesktopCode from "../public/images/landing_page/cloak-desktop-code.png";
+import cloakDesktopSheet from "../public/images/landing_page/cloak-desktop-sheet.png";
+import cloakPhoneLogin from "../public/images/landing_page/cloak-phone-login.png";
 import cloakPhone from "../public/images/landing_page/cloak-phone.png";
+import cloakPhoneCode from "../public/images/landing_page/cloak-phone-code.png";
+import cloakPhoneSheet from "../public/images/landing_page/cloak-phone-sheet.png";
+import marketdeskDesktopLogin from "../public/images/landing_page/marketdesk-desktop-login.png";
+import marketdeskDesktop from "../public/images/landing_page/marketdesk-desktop.png";
+import marketdeskDesktopOverview from "../public/images/landing_page/marketdesk-desktop-overview.png";
+import marketdeskDesktopNews from "../public/images/landing_page/marketdesk-desktop-news.png";
+import marketdeskPhoneLogin from "../public/images/landing_page/marketdesk-phone-login.png";
+import marketdeskPhone from "../public/images/landing_page/marketdesk-phone.png";
+import marketdeskPhoneRotation from "../public/images/landing_page/marketdesk-phone-rotation.png";
+import marketdeskPhoneNews from "../public/images/landing_page/marketdesk-phone-news.png";
+import fitnanceDesktopLogin from "../public/images/landing_page/fitnance-desktop-login.png";
 import fitnanceDesktop from "../public/images/landing_page/fitnance-desktop.png";
+import fitnanceDesktopFood from "../public/images/landing_page/fitnance-desktop-food.png";
+import fitnanceDesktopMeal from "../public/images/landing_page/fitnance-desktop-meal.png";
+import fitnancePhoneLogin from "../public/images/landing_page/fitnance-phone-login.png";
 import fitnancePhone from "../public/images/landing_page/fitnance-phone.png";
+import fitnancePhoneFood from "../public/images/landing_page/fitnance-phone-food.png";
+import fitnancePhoneMeal from "../public/images/landing_page/fitnance-phone-meal.png";
 import ProjectImage1 from "../public/images/landing_page/Project 1.png";
 import ProjectImage2 from "../public/images/landing_page/Project 2.png";
 import ProjectImage3 from "../public/images/landing_page/Project 3.png";
@@ -18,17 +36,47 @@ const projects = [
     title: "Cloak",
     stack: "ReactJS + TypeScript",
     url: "https://cloak.cloakchat.workers.dev",
-    desktop: cloakDesktop,
-    phone: cloakPhone,
+    desktop: [cloakDesktopLogin, cloakDesktop, cloakDesktopCode, cloakDesktopSheet],
+    phone: [cloakPhoneLogin, cloakPhone, cloakPhoneCode, cloakPhoneSheet],
   },
-  { title: "MarketDesk", stack: "ReactJS + FastAPI", desktop: marketdeskDesktop, phone: marketdeskPhone },
-  { title: "FitNance", stack: "Angular + ASP.NET Core", desktop: fitnanceDesktop, phone: fitnancePhone },
-  { title: "DepEd SDO Laguna", stack: "sdo-laguna.com", desktop: ProjectImage1 },
-  { title: "Lazada Clone", stack: "ReactJS + Laravel", desktop: ProjectImage2 },
-  { title: "Venture", stack: "Flask", desktop: ProjectImage3 },
+  {
+    title: "MarketDesk",
+    stack: "ReactJS + FastAPI",
+    desktop: [marketdeskDesktopLogin, marketdeskDesktop, marketdeskDesktopOverview, marketdeskDesktopNews],
+    phone: [marketdeskPhoneLogin, marketdeskPhoneRotation, marketdeskPhone, marketdeskPhoneNews],
+  },
+  {
+    title: "FitNance",
+    stack: "Angular + ASP.NET Core",
+    desktop: [fitnanceDesktopLogin, fitnanceDesktop, fitnanceDesktopFood, fitnanceDesktopMeal],
+    phone: [fitnancePhoneLogin, fitnancePhone, fitnancePhoneFood, fitnancePhoneMeal],
+  },
+  { title: "DepEd SDO Laguna", stack: "sdo-laguna.com", desktop: [ProjectImage1] },
+  { title: "Lazada Clone", stack: "ReactJS + Laravel", desktop: [ProjectImage2] },
+  { title: "Venture", stack: "Flask", desktop: [ProjectImage3] },
 ];
 
-function Mockup({ project, priority }) {
+// Stacks a project's screenshots in one frame and crossfades to the current one.
+function Screens({ images, shot, alt, priority, className, sizes }) {
+  return (
+    <div className="relative">
+      {images.map((image, index) => (
+        <Image
+          key={image.src}
+          className={`${className} transition-opacity duration-700 motion-reduce:transition-none ${
+            index === 0 ? "" : "absolute inset-0 h-full object-cover object-top"
+          } ${index === shot ? "opacity-100" : "opacity-0"}`}
+          src={image}
+          alt={index === 0 ? alt : ""}
+          sizes={sizes}
+          priority={priority && index === 0}
+        />
+      ))}
+    </div>
+  );
+}
+
+function Mockup({ project, shot, priority }) {
   return (
     <div className="relative">
       {/* Browser */}
@@ -42,9 +90,10 @@ function Mockup({ project, priority }) {
           <span className="h-1.5 w-1.5 rounded-full bg-[#febc2e] sm:h-2.5 sm:w-2.5" />
           <span className="h-1.5 w-1.5 rounded-full bg-[#28c840] sm:h-2.5 sm:w-2.5" />
         </div>
-        <Image
+        <Screens
           className="aspect-[1280/676] w-full object-cover object-top"
-          src={project.desktop}
+          images={project.desktop}
+          shot={shot}
           alt={`${project.title} on a desktop screen`}
           sizes="(min-width: 1536px) 1220px, 90vw"
           priority={priority}
@@ -54,9 +103,10 @@ function Mockup({ project, priority }) {
       {/* Phone */}
       {project.phone && (
         <div className="absolute -bottom-3 right-0 w-[19%] rounded-[12%/5.5%] bg-[#17151c] p-[0.6%] shadow-lg ring-1 ring-white/30">
-          <Image
+          <Screens
             className="w-full rounded-[10%/4.6%]"
-            src={project.phone}
+            images={project.phone}
+            shot={shot}
             alt={`${project.title} on a phone`}
             sizes="(min-width: 1536px) 260px, 20vw"
             priority={priority}
@@ -67,7 +117,9 @@ function Mockup({ project, priority }) {
   );
 }
 
-const AUTO_NEXT_MS = 5000;
+// A project with several screenshots shows each one before the carousel moves on.
+const SHOT_MS = 2500;
+const SINGLE_SHOT_MS = 5000;
 
 const arrowClass =
   "flex h-11 w-11 items-center justify-center rounded-full border border-grayLight/30 text-grayLight transition-colors hover:border-violet hover:bg-violet hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet dark:border-grayLightest/40 dark:text-grayLightest dark:hover:text-white";
@@ -77,6 +129,9 @@ function ProjectCarousel() {
   const settleRef = useRef(null);
   const dragRef = useRef(null);
   const [active, setActive] = useState(0);
+  const [shots, setShots] = useState({});
+  const previousRef = useRef(0);
+  const shot = shots[active] || 0;
   const [visible, setVisible] = useState(false);
   const [held, setHeld] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -98,14 +153,26 @@ function ProjectCarousel() {
     return () => observer.disconnect();
   }, []);
 
-  // Every slide change or pause restarts the timer, so each slide gets its full time.
+  // Projects start again at their first screenshot, except the one still sliding out of view.
+  useEffect(() => {
+    const previous = previousRef.current;
+    previousRef.current = active;
+    if (previous !== active) {
+      setShots((current) => ({ [previous]: current[previous], [active]: current[active] }));
+    }
+  }, [active]);
+
+  // Every change or pause restarts the timer, so each screenshot gets its full time.
   useEffect(() => {
     if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const count = projects[active].desktop.length;
     const timer = setInterval(() => {
-      if (!document.hidden) goTo(active + 1);
-    }, AUTO_NEXT_MS);
+      if (document.hidden) return;
+      if (shot + 1 < count) setShots((current) => ({ ...current, [active]: shot + 1 }));
+      else goTo(active + 1);
+    }, count > 1 ? SHOT_MS : SINGLE_SHOT_MS);
     return () => clearInterval(timer);
-  }, [active, paused]);
+  }, [active, shot, paused]);
 
   // Follow a swipe once it settles, so quick arrow clicks are not undone midway.
   const handleScroll = () => {
@@ -183,7 +250,7 @@ function ProjectCarousel() {
             aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
             className="w-full shrink-0 snap-center snap-always px-1 sm:px-3"
           >
-            <Mockup project={project} priority={index === 0} />
+            <Mockup project={project} shot={shots[index] || 0} priority={index === 0} />
           </div>
         ))}
       </div>
