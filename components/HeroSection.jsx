@@ -3,50 +3,26 @@ import Image from "next/image";
 import CarlPNG from "../public/images/avatar_nobg.png";
 
 function HeroSection() {
-  const handleDiscoverClick = (e) => {
-    e.preventDefault();
-    const element = document.getElementById("about");
-    if (element) {
-      const navOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-      window.history.pushState(null, "", "#about");
-    }
-  };
-
   return (
     <section id="hero" className="section-container pt-8 md:pt-16 pb-12">
-      {/* Start Flex Container */}
       <div className="flex flex-col-reverse items-center lg:flex-row">
         {/* Left Section */}
         <div className="lg:basis-1/2">
-          <h1
-            className="text-3xl font-sansB text-center mt-12 lg:text-start sm:text-5xl lg:mt-12 xl:mt-0"
-          >
+          <h1 className="text-4xl font-sansB text-center mt-12 lg:text-start sm:text-5xl lg:mt-12 xl:mt-0 xl:text-6xl">
             Let&#39;s Build <br /> Something Epic
           </h1>
-          <div
-            className="mt-6 text-grayLight text-center lg:text-start dark:text-grayLightest"
-          >
-            <span className="sm:text-2xl font-sansSB">Software Engineer</span>{" "}
-            <span className="sm:text-2xl">based in Laguna, Philippines</span>
-          </div>
+          <p className="mt-6 text-grayLight text-center lg:text-start sm:text-2xl dark:text-grayLightest">
+            <span className="font-sansSB">Software Engineer</span> based in Laguna,
+            Philippines
+          </p>
 
-          <div className="mt-6 sm:mt-12 xl:mt-16 2xl:mt-40">
-            <div className="text-center lg:text-start">
-              <a
-                href="#about"
-                onClick={handleDiscoverClick}
-                className="text-black font-sansSB underline hover:no-underline inline-block cursor-pointer dark:text-white"
-              >
-                <div>Discover more about me</div>
-              </a>
-            </div>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-12 lg:justify-start">
+            <a href="#projects" className="solid-btn">
+              View my projects
+            </a>
+            <a href="#about" className="text-link">
+              Discover more about me
+            </a>
           </div>
         </div>
 
@@ -56,11 +32,11 @@ function HeroSection() {
             className="w-3/4 mx-auto md:w-5/6 lg:mr-0"
             src={CarlPNG}
             alt="Carl Caraan"
-            priority
+            sizes="(min-width: 1024px) 40vw, 75vw"
+            preload
           />
         </div>
       </div>
-      {/* End Flex Container */}
     </section>
   );
 }

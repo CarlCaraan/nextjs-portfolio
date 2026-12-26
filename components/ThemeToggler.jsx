@@ -51,7 +51,7 @@ export default function ThemeToggler() {
       }}
       onKeyDown={(event) => {
         if (isOpen && event.key === "Escape") {
-          event.stopPropagation();
+          event.preventDefault(); // Keeps the mobile menu open.
           closePicker();
         }
       }}
@@ -62,7 +62,7 @@ export default function ThemeToggler() {
         aria-label={`Color theme: ${selectedLabel}`}
         aria-expanded={isOpen}
         aria-controls={panelId}
-        className="grid h-9 w-9 place-items-center rounded-xl border border-violet/25 bg-violet/10 text-[#68449e] transition-colors hover:bg-violet/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet dark:text-[#d1b8ff]"
+        className="grid h-11 w-11 place-items-center rounded-xl border border-violet/25 bg-violet/10 text-[#68449e] transition-colors hover:bg-violet/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet dark:text-[#d1b8ff]"
         onClick={() => setIsOpen((open) => !open)}
       >
         <SelectedIcon aria-hidden="true" className="h-5 w-5" />
@@ -72,7 +72,7 @@ export default function ThemeToggler() {
         role="group"
         aria-label="Color theme options"
         hidden={!isOpen}
-        className="absolute bottom-full left-0 z-10 mb-2 w-40 rounded-2xl border border-violet/20 bg-white/95 p-1.5 text-sm shadow-xl backdrop-blur-xl dark:bg-[#21192c]/95 md:bottom-auto md:left-auto md:right-0 md:top-full md:mb-0 md:mt-2"
+        className="absolute right-0 top-full z-10 mt-2 w-40 rounded-2xl border border-violet/20 bg-white/95 p-1.5 text-sm shadow-xl backdrop-blur-xl dark:bg-[#21192c]/95"
       >
         {themeOptions.map(({ value, label, Icon }) => (
           <button

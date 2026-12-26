@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
+import { XMarkIcon } from "@heroicons/react/24/outline";
 
 // Images
 import cert1 from "../public/images/experience/cert1.jpg";
@@ -14,134 +15,155 @@ import cert9 from "../public/images/experience/cert9.jpg";
 import cert10 from "../public/images/experience/cert10.jpg";
 import cert11 from "../public/images/experience/cert11.png";
 
-const certImages = [
-  { id: 1, src: cert1 },
-  { id: 2, src: cert2 },
-  { id: 3, src: cert3 },
-  { id: 4, src: cert4 },
-  { id: 5, src: cert5 },
-  { id: 6, src: cert6 },
-  { id: 7, src: cert7 },
-  { id: 8, src: cert8 },
-  { id: 9, src: cert9 },
-  { id: 10, src: cert10 },
-  { id: 11, src: cert11 },
+const LSPU = "Laguna State Polytechnic University";
+const SMA = "Santa Maria Academy";
+
+// Keep these dates the same as the CV.
+const timeline = [
+  {
+    dates: "Nov 2023 - Present",
+    items: [["Full-Stack .NET Developer", "Philsoft Technologies Group, Inc."]],
+  },
+  {
+    dates: "Dec 2022 - Sep 2023",
+    items: [["Freelancer", "Matrix Software Solutions PH"]],
+  },
+  {
+    dates: "2019 - 2023",
+    items: [
+      ["College Graduate (BSIT), Major in Web Development", LSPU],
+      ["College Dean's Lister", LSPU],
+      ["Extension and Training Services (OJT)", LSPU],
+      ["SDO Laguna (Capstone)", LSPU],
+    ],
+  },
+  {
+    dates: "2017 - 2019",
+    items: [
+      ["Senior High School", SMA],
+      ["Biometrics Arduino (Thesis)", SMA],
+    ],
+  },
+  {
+    dates: "2013 - 2017",
+    items: [
+      ["Junior High School", SMA],
+      ["NCAE Topnotcher", SMA],
+    ],
+  },
 ];
 
-const sortedCertImages = certImages.sort((a, b) => b.id - a.id);
+const certificates = [
+  ["On-the-Job Training, Laguna State Polytechnic University", cert11],
+  ["JavaScript, Sololearn", cert10],
+  ["jQuery, Sololearn", cert9],
+  ["Python for Beginners, Sololearn", cert8],
+  ["PHP, Sololearn", cert7],
+  ["SQL, Sololearn", cert6],
+  ["HTML, Sololearn", cert5],
+  ["CSS, Sololearn", cert4],
+  ["Responsive Web Design, Sololearn", cert3],
+  ["Responsive Web Design, freeCodeCamp", cert2],
+  ["jQuery for Absolute Beginners, Udemy", cert1],
+];
+
+function Certificates() {
+  const dialogRef = useRef(null);
+  const [open, setOpen] = useState(null);
+
+  const show = (certificate) => {
+    setOpen(certificate);
+    dialogRef.current.showModal();
+  };
+
+  return (
+    <>
+      <ul className="mt-12 grid grid-cols-2 gap-4 sm:gap-6 lg:mt-16 lg:grid-cols-3 xl:grid-cols-4">
+        {certificates.map((certificate) => {
+          const [name, image] = certificate;
+          return (
+            <li key={name} className="reveal">
+              <button
+                type="button"
+                aria-label={`View certificate: ${name}`}
+                className="experience-cert-box"
+                onClick={() => show(certificate)}
+              >
+                <Image
+                  className="aspect-[4/3] w-full bg-white object-contain"
+                  src={image}
+                  alt=""
+                  sizes="(min-width: 1280px) 22vw, (min-width: 1024px) 30vw, 45vw"
+                />
+              </button>
+              <p className="mt-3 text-sm text-grayLight sm:text-base dark:text-grayLightest">{name}</p>
+            </li>
+          );
+        })}
+      </ul>
+
+      <dialog
+        ref={dialogRef}
+        aria-label={open?.[0]}
+        className="m-auto w-full max-w-4xl bg-transparent p-4 backdrop:bg-[#141321]/80"
+        // A click on the dialog itself is a click outside the certificate.
+        onClick={(e) => e.target === e.currentTarget && dialogRef.current.close()}
+      >
+        {open && (
+          <figure className="overflow-hidden rounded-xl bg-panel text-black dark:bg-dusk dark:text-white">
+            <figcaption className="flex items-center justify-between gap-4 py-2 pl-5 pr-2 font-sansSB">
+              {open[0]}
+              <button
+                type="button"
+                className="icon-btn shrink-0"
+                aria-label="Close certificate"
+                onClick={() => dialogRef.current.close()}
+              >
+                <XMarkIcon aria-hidden="true" className="h-6 w-6" />
+              </button>
+            </figcaption>
+            <Image
+              className="max-h-[75vh] w-full bg-white object-contain"
+              src={open[1]}
+              alt={`Certificate: ${open[0]}`}
+              sizes="(min-width: 960px) 896px, 95vw"
+            />
+          </figure>
+        )}
+      </dialog>
+    </>
+  );
+}
 
 function ExperienceSection() {
   return (
-    <section
-      className="scroll-mt-24 pt-12 lg:pt-20"
-      id="experience"
-    >
+    <section className="scroll-mt-20 pt-12 lg:pt-20" id="experience">
       <div className="section-container">
-        {/* Start Heading */}
         <div className="mt-12 lg:mt-24">
           <h2 className="big-heading-text">Experience</h2>
         </div>
-        {/* End Heading */}
 
         {/* Start Education Section */}
-        <div className="mt-12 md:mt-20">
+        <div className="mt-8 md:mt-16">
           <div className="socket"></div>
           <div className="mt-12 md:mt-16 lg:mt-20">
-            <h3 className="experience-heading">Education & Experience</h3>
+            <h3 className="experience-heading">Education &amp; Experience</h3>
 
-            {/* Start Flex Container */}
-            {/* Row 1 */}
-            <div
-              className="flex flex-col mt-12 gap-4 space-y-12 md:space-y-0 md:flex-row"
-            >
-              <div className="education-flex-item">
-                <div className="text-base text-grayLighter dark:text-grayLightest">2023 - 2027</div>
-                <div>
-                  <h4 className="education-title">Full-Stack .NET Developer</h4>
-                  <p className="education-subtitle">
-                    Philsoft Technologies Group, Inc.
-                  </p>
-                </div>
-              </div>
-
-              <div className="education-flex-item">
-                <div className="text-base text-grayLighter dark:text-grayLightest">2022 - 2023</div>
-                <div>
-                  <h4 className="education-title">College Graduate (BSIT)</h4>
-                  <p className="education-subtitle">
-                    Laguna State Polytechnic University
-                  </p>
-                </div>
-                <div className="mt-4">
-                  <h4 className="education-title">
-                    Extension and Training Services (OJT)
-                  </h4>
-                  <p className="education-subtitle">
-                    Laguna State Polytechnic University
-                  </p>
-                </div>
-                <div className="mt-4">
-                  <h4 className="education-title">SDO Laguna (Capstone)</h4>
-                  <p className="education-subtitle">
-                    Laguna State Polytechnic University
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Row 2 */}
-            <div
-              className="flex flex-col mt-12 gap-4 space-y-12 md:space-y-0 md:flex-row"
-            >
-              <div className="education-flex-item">
-                <div className="text-base text-grayLighter dark:text-grayLightest">2021 - 2022</div>
-                <div>
-                  <h4 className="education-title">Freelancer</h4>
-                  <p className="education-subtitle">
-                    Matrix Software Solutions PH
-                  </p>
-                </div>
-                <div className="mt-4">
-                  <h4 className="education-title">College Dean&#39;s Lister</h4>
-                  <p className="education-subtitle">
-                    Laguna State Polytechnic University
-                  </p>
-                </div>
-                <div className="mt-4">
-                  <h4 className="education-title">Major in Web Development</h4>
-                  <p className="education-subtitle">
-                    Laguna State Polytechnic University
-                  </p>
-                </div>
-              </div>
-
-              <div className="education-flex-item">
-                <div className="text-base text-grayLighter dark:text-grayLightest">2017 - 2019</div>
-                <div>
-                  <h4 className="education-title">Senior Highschool</h4>
-                  <p className="education-subtitle">Santa Maria Academy</p>
-                </div>
-                <div className="mt-4">
-                  <h4 className="education-title">
-                    Biometrics Arduino <small>(Thesis)</small>
-                  </h4>
-                  <p className="education-subtitle">Santa Maria Academy</p>
-                </div>
-              </div>
-
-              <div className="education-flex-item">
-                <div className="text-base text-grayLighter dark:text-grayLightest">2013 - 2017</div>
-                <div>
-                  <h4 className="education-title">Junior Highschool</h4>
-                  <p className="education-subtitle">Santa Maria Academy</p>
-                </div>
-                <div className="mt-4">
-                  <h4 className="education-title">NCAE Topnotcher</h4>
-                  <p className="education-subtitle">Santa Maria Academy</p>
-                </div>
-              </div>
-            </div>
-            {/* End Flex Container */}
+            <ol className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-16">
+              {timeline.map(({ dates, items }) => (
+                <li key={dates}>
+                  <p className="text-base text-grayLighter dark:text-grayLightest">{dates}</p>
+                  <ul className="mt-4 space-y-5">
+                    {items.map(([title, place]) => (
+                      <li key={title}>
+                        <h4 className="education-title">{title}</h4>
+                        <p className="education-subtitle">{place}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
           </div>
         </div>
         {/* End Education Section */}
@@ -151,33 +173,10 @@ function ExperienceSection() {
           <div className="socket"></div>
           <div className="mt-12 md:mt-16 lg:mt-20">
             <h3 className="experience-heading">Certifications</h3>
-            <h4
-              className="text-grayLighter dark:text-grayLightest text-center mt-6 text-sm sm:text-base"
-            >
-              Earned from different online courses out there.
-            </h4>
-            {/* Start Grid Container */}
-            <div
-              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-12 lg:mt-16"
-            >
-              {sortedCertImages &&
-                sortedCertImages.map((certImage) => {
-                  return (
-                    <div
-                      key={certImage.id}
-                      className="group experience-cert-box"
-                      data-aos="zoom-in"
-                    >
-                      <Image
-                        className="experience-image"
-                        src={certImage.src}
-                        alt={`Certification ${certImage.id}`}
-                      />
-                    </div>
-                  );
-                })}
-            </div>
-            {/* End Grid Container */}
+            <p className="mt-6 text-center text-base text-grayLighter dark:text-grayLightest">
+              Earned from online courses and on-the-job training.
+            </p>
+            <Certificates />
           </div>
         </div>
         {/* End Certification Section */}

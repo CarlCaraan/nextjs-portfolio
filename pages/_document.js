@@ -1,29 +1,20 @@
 import { Html, Head, Main, NextScript } from "next/document";
 
-// SEO
-import Meta from "../components/Meta";
-
 export default function Document() {
   return (
-    <Html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      {/* ========= Start Head ========= */}
+    <Html lang="en" suppressHydrationWarning>
       <Head>
-        {/* SEO */}
-        <Meta />
-
-        {/* Favicon */}
         <link rel="icon" type="image/svg+xml" sizes="any" href="/navbar-monogram.svg" />
+        {/* Google Search Console Verification */}
+        <meta
+          name="google-site-verification"
+          content="aZxL2aU9e_wvyo3AM7IBjmgnP1I61NefLYqI9xTXfl0"
+        />
       </Head>
-      {/* ========= End Head ========= */}
-
-      {/* ========= Start Body ========= */}
       <body className="antialiased relative">
-        {/* Start Main Content */}
         <Main />
-        {/* End Main Content */}
         <NextScript />
       </body>
-      {/* ========= End Body ========= */}
     </Html>
   );
 }

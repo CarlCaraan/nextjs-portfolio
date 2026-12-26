@@ -1,7 +1,7 @@
-import { Fragment, useEffect } from "react";
-import Head from "next/head";
+import { Fragment } from "react";
 
 // Components
+import Meta from "../components/Meta";
 import Navbar from "../components/Navbar";
 import HeroSection from "../components/HeroSection";
 import RecentProjectsSection from "../components/RecentProjectsSection";
@@ -14,31 +14,13 @@ import Footer from "../components/Footer";
 import TopScroll from "../components/TopScroll";
 import ScrollProgress from "../components/ScrollProgress";
 
-// Framer Motion
-import { motion } from "framer-motion";
-
 export default function Home() {
-  // Handle initial hash navigation smoothly
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.location.hash) {
-      const id = window.location.hash.substring(1);
-      const element = document.getElementById(id);
-      if (element) {
-        setTimeout(() => {
-          const navOffset = 80;
-          const pos =
-            element.getBoundingClientRect().top + window.pageYOffset - navOffset;
-          window.scrollTo({ top: pos, behavior: "smooth" });
-        }, 150);
-      }
-    }
-  }, []);
-
   return (
     <Fragment>
-      <Head>
-        <title>Carl Caraan</title>
-      </Head>
+      <Meta />
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
 
       {/* ========= Start Navigation ========= */}
       <Navbar />
@@ -46,46 +28,19 @@ export default function Home() {
       {/* ========= End Navigation ========= */}
 
       {/* ========= Start Main Content ========= */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-      >
-        <main>
-          {/* ========= Start Landing Top ========= */}
-          {/* Hero Section */}
-          <HeroSection />
-
-          {/* Full Stack Developer / Recent Projects Showcase */}
-          <RecentProjectsSection />
-          {/* ========= End Landing Top ========= */}
-
-          {/* ========= Start In-depth Sections ========= */}
-          {/* About Section */}
-          <AboutSection />
-
-          {/* Projects Section */}
-          <ProjectsSection />
-
-          {/* Experience Section */}
-          <ExperienceSection />
-
-          {/* Contact Section */}
-          <ContactSection />
-
-          {/* Quote Section (very bottom before footer) */}
-          <QuoteSection />
-
-          {/* Footer */}
-          <Footer />
-          {/* ========= End In-depth Sections ========= */}
-        </main>
-      </motion.div>
+      <main id="main" tabIndex={-1} className="outline-none">
+        <HeroSection />
+        <RecentProjectsSection />
+        <AboutSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <ContactSection />
+        <QuoteSection />
+      </main>
       {/* ========= End Main Content ========= */}
 
-      {/* ========= Start Top Scroll ========= */}
+      <Footer />
       <TopScroll />
-      {/* ========= End Top Scroll ========= */}
     </Fragment>
   );
 }

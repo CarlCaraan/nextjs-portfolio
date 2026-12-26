@@ -1,12 +1,11 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 import CarlPNG from "../public/images/avatar.png";
 
 function ContactSection() {
   return (
     <section
-      className="scroll-mt-24 mb-16 sm:mb-24 pt-12 lg:pt-20"
+      className="scroll-mt-20 mb-16 sm:mb-24 pt-12 lg:pt-20"
       id="contact"
     >
       <div className="section-container">
@@ -20,37 +19,37 @@ function ContactSection() {
           >
             Ready to work together? Let&#39;s talk.
           </h3>
-          <h4
-            className="mt-4 text-sm sm:text-base lg:text-lg xl:text-xl text-grayLight dark:text-grayLightest text-center mx-auto max-w-2xl leading-relaxed"
+          <p
+            className="mt-4 text-base lg:text-lg xl:text-xl text-grayLight dark:text-grayLightest text-center mx-auto max-w-2xl leading-relaxed"
           >
             I&#39;m always open to discussing new opportunities and
             collaborating with creative minds. Contact me to learn more about my
             services and availability.
-          </h4>
+          </p>
         </div>
         {/* End Heading */}
 
         {/* Start Contact Links */}
-        <div className="mt-10 flex flex-col items-center justify-center space-y-4 text-base sm:text-xl text-center">
-          <Link
+        <div className="mt-10 flex flex-col items-center justify-center gap-1 text-center">
+          <a
             href="https://github.com/CarlCaraan"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-grayLight hover:text-violet duration-200 dark:text-grayLightest dark:hover:text-violet"
+            className="email-link"
           >
             <span>github.com/CarlCaraan</span>
-          </Link>
-          <Link
+          </a>
+          <a
             href="https://www.linkedin.com/in/caraancarlaaron"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-grayLight hover:text-violet duration-200 dark:text-grayLightest dark:hover:text-violet"
+            className="email-link"
           >
             <span>linkedin.com/in/caraancarlaaron</span>
-          </Link>
+          </a>
           <a
             href="mailto:caraancarlaaron@gmail.com"
-            className="text-grayLight hover:text-violet duration-200 dark:text-grayLightest dark:hover:text-violet"
+            className="email-link"
           >
             <span>caraancarlaaron@gmail.com</span>
           </a>
@@ -63,26 +62,26 @@ function ContactSection() {
             <Image
               className="w-[3.5rem] sm:w-[4.5rem] md:w-[5.5rem] lg:w-[6.5rem] xl:w-[7.5rem] bg-slate-100 rounded-full"
               src={CarlPNG}
-              alt="Carl Caraan"
-              priority
+              alt=""
+              sizes="120px"
             />
-            <Link
+            <a
               href="https://github.com/CarlCaraan"
               target="_blank"
               rel="noopener noreferrer"
-              className="big-title text-grayLight text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl dark:text-white hover:text-black dark:hover:text-grayLighter transition-colors"
+              className="big-title text-grayLight text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl dark:text-white hover:text-black dark:hover:text-accent transition-colors"
             >
               Show the
-            </Link>
+            </a>
           </div>
-          <Link
+          <a
             href="https://github.com/CarlCaraan"
             target="_blank"
             rel="noopener noreferrer"
-            className="big-title text-grayLight text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl dark:text-white hover:text-black dark:hover:text-grayLighter transition-colors mt-1 sm:mt-2 md:mt-4"
+            className="big-title text-grayLight text-3xl sm:text-5xl md:text-7xl lg:text-8xl xl:text-9xl dark:text-white hover:text-black dark:hover:text-accent transition-colors mt-1 sm:mt-2 md:mt-4"
           >
             code
-          </Link>
+          </a>
         </div>
         {/* End Pre-Footer Heading */}
       </div>

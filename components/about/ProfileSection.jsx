@@ -1,138 +1,83 @@
 import React from "react";
 import Image from "next/image";
 
-// Components;
+// Components
 import AboutHeading from "./AboutHeading";
 
 // Images
-// import UserImage from "../../public/images/userbg.png";
 import CarlPNG from "../../public/images/avatar.png";
 
-function ProfileSection({ props }) {
+const details = [
+  [
+    "Areas of Expertise",
+    [
+      "LLM integration and API development with Python and FastAPI",
+      "Enterprise application development with .NET and Angular",
+      "Azure deployments and CI/CD with GitHub Actions",
+      "REST APIs, SQL Server optimization, and reporting",
+      "Requirements analysis and production support",
+    ],
+  ],
+  [
+    "Interests",
+    [
+      "Software architecture and process automation",
+      "AI-assisted software development",
+      "AI Automation workflows",
+      "Stock market analysis and trading",
+    ],
+  ],
+  [
+    "Education",
+    [
+      "Bachelor of Science in Information Technology",
+      "Laguna State Polytechnic University",
+    ],
+  ],
+];
+
+function ProfileSection() {
   return (
-    <section
-      className="mt-12 
-      lg:mt-0"
-      id="profile"
-    >
+    <section className="mt-12 lg:mt-0" id="profile">
       <div className="section-container-fluid">
-        {/* Start Grid Container */}
         <div className="grid place-items-center">
-          {/* Start About Heading */}
-          <AboutHeading props={props.text} />
-          {/* End About Heading */}
+          <AboutHeading>Profile</AboutHeading>
 
-          {/* Start Profile Content */}
-          <div
-            className="col-start-1 col-span-9 justify-self-stretch py-4
-            md:col-start-2 md:py-24"
-          >
-            {/* Start Flex Container */}
-            <div
-              className="flex flex-col-reverse
-              xl:flex-row"
-            >
+          <div className="col-start-1 col-span-9 justify-self-stretch py-4 md:col-start-2 md:py-16 lg:py-24">
+            <div className="flex flex-col-reverse xl:flex-row xl:gap-12">
               <div className="basis-1/2">
-                <div className="pt-12">
-                  <h1
-                    className="text-2xl 
-                    md:text-3xl lg:text-4xl xl:text-5xl"
-                  >
-                    Carl Aaron D. Caraan
-                  </h1>
-                  <p
-                    className="text-base 
-                    sm:text-xl"
-                  >
-                    Personal Information
-                  </p>
-                </div>
+                <h4 className="pt-12 text-2xl md:text-3xl lg:text-4xl xl:pt-0 xl:text-5xl">
+                  Carl Aaron D. Caraan
+                </h4>
 
-                {/* Start Inner Flex Container */}
-                <div className="flex-col space-y-8 mt-12">
-                  <div className="flex">
-                    <div className="basis-2/5 text-base text-black sm:text-xl dark:text-white">
-                      Areas of Expertise
+                <dl className="mt-10 flex flex-col gap-8">
+                  {details.map(([label, items]) => (
+                    <div key={label} className="flex gap-4">
+                      <dt className="basis-2/5 text-base text-black sm:text-xl dark:text-white">
+                        {label}
+                      </dt>
+                      <dd className="basis-3/5 text-base text-grayLight sm:text-xl dark:text-grayLightest">
+                        <ul className="flex flex-col gap-2">
+                          {items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </dd>
                     </div>
-                    <div className="basis-3/5 text-sm text-grayLight flex flex-col gap-2 sm:text-xl dark:text-grayLightest">
-                      <span>LLM integration and API development with Python and FastAPI</span>
-                      <span>Enterprise application development with .NET and Angular</span>
-                      <span>Azure deployments and CI/CD with GitHub Actions</span>
-                      <span>REST APIs, SQL Server optimization, and reporting</span>
-                      <span>Requirements analysis and production support</span>
-                    </div>
-                  </div>
-                  <div className="flex">
-                    <div className="basis-2/5 text-base text-black sm:text-xl dark:text-white">
-                      Interests
-                    </div>
-                    <div className="basis-3/5 text-sm text-grayLight flex flex-col gap-2 sm:text-xl dark:text-grayLightest">
-                      <span>Software architecture and process automation</span>
-                      <span>AI-assisted software development</span>
-                      <span>AI Automation workflows</span>
-                      <span>Stock market analysis and trading</span>
-                    </div>
-                  </div>
-                  <div className="flex">
-                    <div className="basis-2/5 text-base text-black sm:text-xl dark:text-white">Education</div>
-                    <div className="basis-3/5 text-sm text-grayLight sm:text-xl dark:text-grayLightest">
-                      Bachelor of Science in Information Technology <br />
-                      Laguna State Polytechnic University
-                    </div>
-                  </div>
-                  {/* Item 1 */}
-                  <div className="flex">
-                    <div
-                      className="basis-2/5 text-base text-black  
-                      sm:text-xl
-                      dark:text-white"
-                    >
-                      Date of Birth
-                    </div>
-                    <div
-                      className="basis-3/5 text-sm text-grayLight
-                      sm:text-xl
-                      dark:text-grayLightest"
-                    >
-                      November 28, 1999
-                    </div>
-                  </div>
-                  {/* Item 2 */}
-                  <div className="flex">
-                    <div
-                      className="basis-2/5 text-base text-black 
-                      sm:text-xl
-                      dark:text-white"
-                    >
-                      Birthplace
-                    </div>
-                    <div
-                      className="basis-3/5 text-sm text-grayLight
-                      sm:text-xl
-                      dark:text-grayLightest"
-                    >
-                      Santa Cruz, Laguna
-                    </div>
-                  </div>
-                </div>
-                {/* End Inner Flex Container */}
+                  ))}
+                </dl>
               </div>
-              <div className="basis-1/2">
+              <div className="reveal basis-1/2">
                 <Image
-                  data-aos="zoom-in"
-                  data-aos-delay="300"
-                  className="w-full mx-auto 
-                  md:mx-0 md:w-3/4 xl:w-full"
+                  className="w-full mx-auto md:mx-0 md:w-3/4 xl:w-full"
                   src={CarlPNG}
-                  alt="carlcaraan"
+                  alt="Illustrated portrait of Carl in front of a sunset city with palm trees"
+                  sizes="(min-width: 1280px) 38vw, (min-width: 768px) 55vw, 90vw"
                 />
               </div>
             </div>
-            {/* End Flex Container */}
           </div>
-          {/* End Profile Content */}
         </div>
-        {/* End Grid Container */}
       </div>
     </section>
   );

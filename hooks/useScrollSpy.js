@@ -1,110 +1,45 @@
-import { useState, useEffect, useCallback } from "react";
+import { useEffect, useState } from "react";
 
-export function useScrollSpy(
-  sectionIds = ["about", "projects", "experience", "contact"],
-  offset = 120
-) {
+export const NAV_SECTIONS = ["about", "projects", "experience", "contact"];
+const OFFSET = 120;
+
+function findActive() {
+  // At the bottom of the page the last section is active, even when it is short.
+  const { scrollHeight } = document.documentElement;
+  if (window.innerHeight + window.scrollY >= scrollHeight - 80) {
+    return NAV_SECTIONS[NAV_SECTIONS.length - 1];
+  }
+  // Above the first section (in the hero) nothing is active.
+  return (
+    NAV_SECTIONS.filter((id) => {
+      const section = document.getElementById(id);
+      return section && section.getBoundingClientRect().top <= OFFSET;
+    }).pop() || ""
+  );
+}
+
+export default function useScrollSpy() {
   const [activeSection, setActiveSection] = useState("");
 
-  const handleScroll = useCallback(() => {
-    const scrollPosition = window.scrollY;
-    const windowHeight = window.innerHeight;
-    const documentHeight = document.documentElement.scrollHeight;
-
-    // 1. If reached or near the bottom of the page, activate the last section
-    if (windowHeight + scrollPosition >= documentHeight - 80) {
-      setActiveSection(sectionIds[sectionIds.length - 1]);
-      return;
-    }
-
-    // 2. If above the first section (e.g., in Hero), no nav link is active
-    const firstSection = document.getElementById(sectionIds[0]);
-    if (firstSection) {
-      const firstTop = firstSection.offsetTop - offset;
-      if (scrollPosition < firstTop) {
-        setActiveSection("");
-        return;
-      }
-    }
-
-    // 3. Check which section is currently in view
-    let currentSection = "";
-    for (let i = 0; i < sectionIds.length; i++) {
-      const sectionId = sectionIds[i];
-      const el = document.getElementById(sectionId);
-      if (el) {
-        const top = el.offsetTop - offset;
-        if (scrollPosition >= top) {
-          currentSection = sectionId;
-        }
-      }
-    }
-
-    setActiveSection(currentSection);
-  }, [sectionIds, offset]);
-
   useEffect(() => {
-    let ticking = false;
-
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setActiveSection(findActive());
+    };
     const onScroll = () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          handleScroll();
-          ticking = false;
-        });
-        ticking = true;
-      }
+      frame ||= requestAnimationFrame(update);
     };
 
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll, { passive: true });
-
-    // Initial check on mount
-    handleScroll();
-
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, [handleScroll]);
+  }, []);
 
-  const scrollToSection = (e, sectionId) => {
-    if (e && e.preventDefault) {
-      e.preventDefault();
-    }
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const navOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - navOffset;
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: "smooth",
-      });
-
-      if (window.history && window.history.pushState) {
-        window.history.pushState(null, "", `#${sectionId}`);
-      }
-      setActiveSection(sectionId);
-    }
-  };
-
-  const scrollToTop = (e) => {
-    if (e && e.preventDefault) {
-      e.preventDefault();
-    }
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-    if (window.history && window.history.pushState) {
-      window.history.pushState(null, "", window.location.pathname);
-    }
-    setActiveSection("");
-  };
-
-  return { activeSection, setActiveSection, scrollToSection, scrollToTop };
+  return activeSection;
 }
-
-export default useScrollSpy;

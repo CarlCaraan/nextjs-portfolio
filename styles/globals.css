@@ -3,62 +3,37 @@
 @tailwind utilities;
 
 /* ========= ALL FONTS ========= */
-/* SANS-SERIF */
-
-/* Graphik */
+/* Trimmed WOFF2 copies of the files in /fonts. See the README before adding text
+   in a new language, or new letters in Blurry. */
 @font-face {
   font-family: "Graphik Regular";
-  src: url("../fonts/Graphik-Regular.ttf") format("truetype");
+  src: url("../fonts/web/Graphik-Regular.woff2") format("woff2");
+  font-display: swap;
 }
 @font-face {
   font-family: "Graphik Semibold";
-  src: url("../fonts/Graphik-Semibold.ttf") format("truetype");
+  src: url("../fonts/web/Graphik-Semibold.woff2") format("woff2");
+  font-display: swap;
 }
 @font-face {
   font-family: "Graphik Bold";
-  src: url("../fonts/Graphik-Bold.ttf") format("truetype");
-}
-
-/* Poppins */
-@font-face {
-  font-family: "Poppins Regular";
-  src: url("../fonts/Graphik-Regular.ttf") format("truetype");
+  src: url("../fonts/web/Graphik-Bold.woff2") format("woff2");
+  font-display: swap;
 }
 @font-face {
-  font-family: "Poppins Light";
-  src: url("../fonts/Poppins-Light.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Poppins SemiBold";
-  src: url("../fonts/Poppins-SemiBold.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Poppins ExtraBold";
-  src: url("../fonts/Poppins-ExtraBold.ttf") format("truetype");
+  font-family: "Amiri";
+  src: url("../fonts/web/Amiri-Regular.woff2") format("woff2");
+  font-display: swap;
 }
 @font-face {
   font-family: "Dotted";
-  src: url("../fonts/Dotted.ttf") format("truetype");
-}
-@font-face {
-  font-family: "BigDotted";
-  src: url("../fonts/BigDotted.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Spidey";
-  src: url("../fonts/Spidey.ttf") format("truetype");
+  src: url("../fonts/web/Dotted.woff2") format("woff2");
+  font-display: swap;
 }
 @font-face {
   font-family: "Blurry";
-  src: url("../fonts/Blurry.otf") format("truetype");
-}
-
-/* SERIF */
-
-/* Amiri */
-@font-face {
-  font-family: "Amiri";
-  src: url("../fonts/Amiri-Regular.ttf") format("truetype");
+  src: url("../fonts/web/Blurry.woff2") format("woff2");
+  font-display: swap;
 }
 
 @layer base {
@@ -82,6 +57,25 @@
   }
 
   /* ========= GLOBAL ========= */
+  :root {
+    --accent: 104 68 168;
+  }
+  html.dark {
+    --accent: 190 160 250;
+    color-scheme: dark;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+  }
   body {
     @apply text-grayDark dark:text-white;
     --sunset-top: #f8f1e8;
@@ -126,9 +120,6 @@
     transform: rotate(180deg);
     background-color: var(--palm-cool);
   }
-  a {
-    @apply font-linksR;
-  }
   ::selection {
     @apply bg-violet text-white;
   }
@@ -163,56 +154,71 @@
     transform-origin: left center;
   }
 
-  .custom-btn {
-    @apply bg-white rounded-md py-2 font-linksR text-grayLight
-    lg:pl-7;
-
-    background: #e4d4dc;
-    box-shadow:
-      4px 4px 8px #cdcdcd,
-      -4px -4px 8px #ffffff;
+  /* ========= BUTTONS ========= */
+  .outline-btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center whitespace-nowrap rounded-full border border-[#c177d0]
+    px-5 py-2 font-sansSB text-sm text-black transition-colors duration-200 hover:border-accent hover:bg-violet/10
+    dark:text-white;
   }
-  html.dark .custom-btn {
-    background: #f1f1f1;
+  .solid-btn {
+    @apply inline-flex min-h-[2.75rem] items-center justify-center whitespace-nowrap rounded-full bg-[#6844a8] px-6 py-2
+    font-sansSB text-base text-white transition-colors duration-200 hover:bg-[#573690];
+  }
+  .icon-btn {
+    @apply grid h-11 w-11 place-items-center rounded-xl text-grayLight transition-colors duration-200 hover:text-accent
+    dark:text-grayLightest;
+  }
+  .text-link {
+    @apply inline-flex min-h-[2.75rem] items-center font-sansSB text-base text-black underline underline-offset-4
+    hover:no-underline dark:text-white;
+  }
+  .email-link {
+    @apply inline-flex min-h-[2.75rem] items-center break-all text-base text-grayLight transition-colors duration-200
+    hover:text-accent sm:text-xl dark:text-grayLightest dark:hover:text-accent;
+  }
+  .skip-link {
+    @apply fixed left-4 top-4 z-50 -translate-y-20 rounded-full bg-[#6844a8] px-5 py-3 font-sansSB text-white
+    focus:translate-y-0;
+  }
+
+  /* Fades content in as it enters the screen. Browsers without scroll-driven
+     animations, and visitors who prefer reduced motion, see it right away. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        animation: reveal linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(2rem);
+    }
   }
 
   html:not(.dark) .bg-panel {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
   }
-  .overlap-title {
-    @apply opacity-0 translate-y-full group-hover:translate-y-0 group-hover:opacity-90 absolute bottom-0 left-0 right-0 bg-zinc-700 px-6 py-4 text-white duration-200;
-  }
 
   /* ========= ALL LINKS ========= */
   /* Navigation */
-  .navlinks-active {
-    @apply mx-auto block h-px w-full bg-current;
+  .nav-link {
+    @apply inline-flex min-h-[2.75rem] flex-col justify-center capitalize text-grayLight transition-colors duration-200
+    hover:text-black aria-[current]:text-black dark:text-grayLightest dark:hover:text-white
+    dark:aria-[current]:text-white;
   }
-  .navlinks-hover {
-    @apply mx-auto block h-px w-0 bg-current transition-[width] duration-300 ease-out group-hover:w-full;
+  .nav-underline {
+    @apply block h-px w-full origin-left scale-x-0 bg-current transition-transform duration-300 ease-out
+    group-hover:scale-x-100 group-aria-[current]:scale-x-100 motion-reduce:transition-none;
   }
   .job-title {
     font-family: "Dotted", sans-serif;
   }
   .big-title {
-    //font-family: "BigDotted", sans-serif !important;
-    font-family: "Blurry", sans-serif !important;
-    //font-family: "Spidey", sans-serif !important;
-    //font-size: 2.1rem !important;
-  }
-
-  /* Footer */
-  .footer-links {
-    @apply font-linksR text-[22px] capitalize text-grayLight hover:text-black lg:hover:text-grayLight
-    dark:text-white dark:hover:text-white dark:lg:hover:text-grayLightest;
-  }
-  .footerlinks-active {
-    @apply block w-full border border-black
-    dark:border-white;
-  }
-  .footerlinks-hover {
-    @apply duration-300 block w-0 border border-white group-hover:w-full group-hover:border group-hover:border-grayLight
-    dark:border-black dark:group-hover:border-grayLightest;
+    font-family: "Blurry", sans-serif;
   }
 
   /* About > Skills */
@@ -223,22 +229,24 @@
   .skills-heading {
     @apply mb-4 font-sansSB text-base text-grayLighter dark:text-grayLightest;
   }
-  .neumorphism-box {
-    @apply flex h-20 min-w-0 flex-col items-center justify-center gap-1 rounded-md px-2 py-2
-    text-center font-sansSB text-xs leading-tight text-black grayscale transition-all duration-200
-    ease-in hover:bg-white hover:grayscale-0 dark:bg-grayLightest dark:shadow-lg dark:hover:bg-white;
-    box-shadow:
-      4px 4px 8px #cdcdcd,
-      -4px -4px 8px #ffffff;
+  .skill-tile {
+    @apply flex h-20 min-w-0 flex-col items-center justify-center gap-1 rounded-md bg-white px-2 py-2 text-center
+    font-sansSB text-xs leading-tight text-black dark:bg-[#ece6f5];
+    box-shadow: 0 2px 8px rgb(77 49 101 / 12%);
   }
 
   /* Project > Project Container */
   .project_image-box {
-    @apply shadow-lg border border-white;
+    @apply rounded-lg shadow-lg ring-1 ring-black/10 dark:ring-white/20;
   }
   .project_title {
     @apply text-xl font-sansSB inline-block group-hover:underline
     xl:text-3xl lg:text-2xl;
+  }
+  .project-link {
+    @apply inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-violet/10 px-4 text-sm text-[#5a3b94]
+    transition-colors duration-200 hover:bg-violet hover:text-white dark:bg-violet/25 dark:text-[#dccbff]
+    dark:hover:bg-violet dark:hover:text-white;
   }
   .project_subtitle {
     @apply text-base text-grayLight
@@ -252,10 +260,6 @@
     sm:text-2xl lg:text-5xl
     dark:text-white;
   }
-  .education-flex-item {
-    @apply basis-1/3 flex flex-col space-y-8 
-    lg:space-y-16;
-  }
   .education-title {
     @apply text-base text-black 
     lg:text-2xl md:text-lg sm:text-xl
@@ -266,10 +270,8 @@
     dark:text-grayLightest;
   }
   .experience-cert-box {
-    @apply border border-grayLightest hover:border-violet duration-200 shadow flex items-center;
-  }
-  .experience-image {
-    @apply group-hover:grayscale-0 grayscale duration-200;
+    @apply flex w-full cursor-zoom-in items-center overflow-hidden rounded-lg shadow ring-1 ring-black/10 transition-shadow
+    duration-200 hover:ring-2 hover:ring-accent dark:ring-white/20;
   }
 }
 
@@ -298,58 +300,8 @@
   }
 }
 
-/* ========= Hamburger Button ========= */
-.hamburger {
-  cursor: pointer;
-  width: 24px;
-  height: 24px;
-  transition: all 0.25s;
-  position: fixed;
-  z-index: 100;
-  top: 2.75rem;
-  right: 1.7rem;
-}
-.hamburger-default {
-  cursor: pointer;
-  width: 24px;
-  height: 24px;
-  transition: all 0.25s;
-  position: relative;
-  z-index: 100;
-}
-.hamburger-top,
-.hamburger-middle,
-.hamburger-bottom {
-  position: absolute;
-  width: 24px;
-  height: 2px;
-  top: 0;
-  left: 0;
-  @apply bg-grayLight dark:bg-grayLightest;
-  transform: rotate(0);
-  transition: all 0.5s;
-}
-.hamburger-middle {
-  transform: translateY(7px);
-}
-.hamburger-top {
-  transform: translateY(14px);
-}
-.open {
-  transform: rotate(90deg);
-}
-.open .hamburger-top {
-  transform: rotate(45deg) translateY(6px) translateX(6px);
-}
-.open .hamburger-middle {
-  display: none;
-}
-.open .hamburger-bottom {
-  transform: rotate(-45deg) translateY(6px) translateX(-6px);
-}
-
-/* ========= Hidden Navigation (Mobile) ========= */
+/* ========= Navigation (Mobile) ========= */
 .mobile-navigation {
-  @apply flex flex-col fixed inset-0 w-full overflow-y-auto py-1 pt-8 pl-6 space-y-3 text-lg text-black bg-panel z-50
-  dark:bg-black dark:text-white;
+  @apply m-0 h-full max-h-none w-full max-w-none overflow-y-auto bg-panel px-6 py-5 text-black
+  dark:bg-dusk dark:text-white;
 }

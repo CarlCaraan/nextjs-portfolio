@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import Link from "next/link";
 
 // Components
 import AboutHeading from "./AboutHeading";
@@ -112,7 +111,7 @@ const skillGroups = [
 
 function SkillTile({ name, logo, showLabel }) {
   return (
-    <li className="neumorphism-box">
+    <li className="skill-tile">
       <Image
         className={showLabel ? "h-7 w-7 object-contain" : "h-11 w-full max-w-[7rem] object-contain"}
         src={logo}
@@ -123,59 +122,38 @@ function SkillTile({ name, logo, showLabel }) {
   );
 }
 
-function SkillsSection({ props }) {
+function SkillsSection() {
   return (
-    <section
-      className="mt-12
-      lg:mt-0"
-      id="skills"
-    >
+    <section className="mt-12 lg:mt-0" id="skills">
       <div className="section-container-fluid">
         {/* Start Grid Container */}
         <div className="grid place-items-center">
           {/* Start About Heading */}
-          <AboutHeading props={props.text} />
+          <AboutHeading>Skills</AboutHeading>
           {/* End About Heading */}
 
-          {/* Start Skills Heading */}
-          <div
-            className="col-start-1 col-span-9 justify-self-stretch py-4
-            md:col-start-2 md:py-12"
-          >
-            {/* Start Heading Text */}
-            <div
-              className="text-sm text-black indent-8 text-justify 
-              xl:off-hyphen sm:text-xl lg:text-2xl
-              dark:text-white"
-            >
-              I build enterprise web applications and integrate AI capabilities
-              to solve real-world problems. My work combines .NET, Angular, and
-              SQL Server with Python, FastAPI, and LLM integration. From system
-              design and API development to database optimization, Azure
-              deployments, and CI/CD, I focus on delivering reliable software
-              that supports efficient workflows.
-            </div>
-            {/* End Heading Text */}
-          </div>
-          {/* End Skills Heading */}
+          <p className="col-start-1 col-span-9 max-w-[70ch] justify-self-start py-6 text-base text-black sm:text-xl md:col-start-2 md:py-12 lg:text-2xl dark:text-white">
+            I build enterprise web applications and integrate AI capabilities to
+            solve real-world problems. My work combines .NET, Angular, and SQL
+            Server with Python, FastAPI, and LLM integration. From system design
+            and API development to database optimization, Azure deployments, and
+            CI/CD, I focus on delivering reliable software that supports
+            efficient workflows.
+          </p>
         </div>
         {/* End Grid Container */}
       </div>
 
       {/* Start Skills Content */}
       <div
-        className="bg-panel py-16
-        dark:bg-grayLight"
+        className="bg-panel py-16 dark:bg-dusk"
       >
         <div className="section-container-fluid">
           <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-6">
             {skillGroups.map(({ title, skills, wide }) => (
               <div
                 key={title}
-                data-aos="fade-up"
-                className={wide
-                  ? "custom-border-dashed md:col-span-2"
-                  : "custom-border-dashed"}
+                className={`custom-border-dashed reveal ${wide ? "md:col-span-2" : ""}`}
               >
                 <h4 className="skills-heading">{title}</h4>
                 <ul
@@ -195,36 +173,34 @@ function SkillsSection({ props }) {
             sm:mt-24 sm:mb-8
             dark:text-white"
           >
-            <Link
-              className="text-2xl font-sansSB
-              sm:text-5xl"
+            <a
+              className="font-sansSB text-2xl transition-colors duration-200 hover:text-accent sm:text-5xl"
               href="https://www.figma.com/proto/ObYG9JGcC7f0fXupjUipqG/Portfolio_v2?page-id=1%3A3&node-id=17%3A13&viewport=-798%2C-746%2C0.62&scaling=scale-down-width&starting-point-node-id=17%3A13"
               title="Figma prototype"
               target="_blank"
+              rel="noopener noreferrer"
             >
               Work that matters to
               <br /> clients who value design
-            </Link>
+            </a>
 
             <div
-              className="flex flex-col space-y-12 mt-4
-              sm:space-y-24 sm:mt-12"
+              className="mt-6 flex flex-col items-center gap-4 sm:mt-10"
             >
               <div>
-                <Link
-                  className="text-base font-sansSB underline hover:no-underline 
-                  sm:text-xl"
+                <a
+                  className="text-link sm:text-xl"
                   href="/downloads/Carl Caraan - Resume (2026).pdf"
                   target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  Download CV
-                </Link>
+                  View CV
+                </a>
               </div>
 
               <div>
                 <a
-                  className="text-base hover:text-violet duration-200
-                  sm:text-2xl"
+                  className="email-link"
                   href="mailto:caraancarlaaron@gmail.com"
                 >
                   caraancarlaaron@gmail.com

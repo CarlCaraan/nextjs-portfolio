@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Carl Caraan Portfolio
 
-## Getting Started
+Personal portfolio of Carl Caraan, live at https://carlcaraan.vercel.app/. It is a single page with a sunset theme inspired by GTA 6, in light and dark.
 
-First, run the development server:
+## Stack
+
+- Next.js 16 (Pages Router) and React 19
+- Tailwind CSS 3
+- next-themes for the light, dark, and system themes
+- Heroicons
+- Hosted on Vercel
+
+## Run it
+
+Needs Node.js 20.9 or newer.
 
 ```bash
-npm run dev
-# or
-yarn dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build
+npm start       # serves the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Vercel deploys every push to `master`.
 
-You can start editing the page by modifying `pages/index.js`. The page auto-updates as you edit the file.
+## Where things are
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.js`.
+| To change | Edit |
+| --- | --- |
+| Project cards | `projects` in `components/ProjectsSection.jsx`. Leave out `demo` or `code` when there is no public link, and that button is hidden |
+| Homepage carousel | `projects` in `components/ProjectCarousel.jsx` |
+| Work, school, and certificates | `timeline` and `certificates` in `components/ExperienceSection.jsx`. Keep the dates the same as the CV |
+| Skills | `skillGroups` in `components/about/SkillsSection.jsx` |
+| CV | the PDF in `public/downloads`. Its file name is used in `Navbar.jsx` and `SkillsSection.jsx` |
+| Page title, description, and link preview | `components/Meta.jsx` and `public/images/og.jpg` |
+| Colors and shared button styles | `tailwind.config.js` and `styles/globals.css` |
+| Security headers and redirects | `next.config.js` |
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+Use `violet` for backgrounds and `accent` for text and icons. `accent` changes with the theme so it stays readable.
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+## Fonts
 
-## Learn More
+The site loads the trimmed WOFF2 files in `fonts/web`. The full originals stay in `fonts`.
 
-To learn more about Next.js, take a look at the following resources:
+`Blurry.woff2` only holds the letters of "Full Stack Developer", "Show the code", "Page not found", and "404". The other files hold Latin letters and common symbols. To use other characters, make the file again from the original, for example with the `subset-font` npm package.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## GitHub section
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
+`/api/github` reads the public contributions page and activity feed of the GitHub profile, so it needs no token. Vercel keeps each answer for 5 minutes. The endpoint takes no parameters, because each different URL would skip that cache.
 
-## Deploy on Vercel
+If GitHub changes its page, the parser in `lib/github.js` is the part to fix. The rest of the page keeps working.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Motion
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+Sections fade in with CSS only (`.reveal` in `styles/globals.css`). Visitors who prefer reduced motion, and browsers without scroll-driven animations, see the content right away. The carousel has a pause button.

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
+import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon } from "@heroicons/react/24/outline";
 
 // Images
 import cloakDesktopLogin from "../public/images/landing_page/cloak-desktop-login.png";
@@ -51,13 +51,13 @@ const projects = [
     desktop: [fitnanceDesktopLogin, fitnanceDesktop, fitnanceDesktopFood, fitnanceDesktopMeal],
     phone: [fitnancePhoneLogin, fitnancePhone, fitnancePhoneFood, fitnancePhoneMeal],
   },
-  { title: "DepEd SDO Laguna", stack: "sdo-laguna.com", desktop: [ProjectImage1] },
-  { title: "Lazada Clone", stack: "ReactJS + Laravel", desktop: [ProjectImage2] },
-  { title: "Venture", stack: "Flask", desktop: [ProjectImage3] },
+  { title: "DepEd SDO Laguna", stack: "Laravel + Bootstrap", desktop: [ProjectImage1] },
+  { title: "Lazapee ECommerce Website", stack: "ReactJS + Laravel", desktop: [ProjectImage2] },
+  { title: "Online Employment System", stack: "Flask", desktop: [ProjectImage3] },
 ];
 
 // Stacks a project's screenshots in one frame and crossfades to the current one.
-function Screens({ images, shot, alt, priority, className, sizes }) {
+function Screens({ images, shot, alt, className, sizes }) {
   return (
     <div className="relative">
       {images.map((image, index) => (
@@ -69,14 +69,13 @@ function Screens({ images, shot, alt, priority, className, sizes }) {
           src={image}
           alt={index === 0 ? alt : ""}
           sizes={sizes}
-          priority={priority && index === 0}
         />
       ))}
     </div>
   );
 }
 
-function Mockup({ project, shot, priority }) {
+function Mockup({ project, shot }) {
   return (
     <div className="relative">
       {/* Browser */}
@@ -96,7 +95,6 @@ function Mockup({ project, shot, priority }) {
           shot={shot}
           alt={`${project.title} on a desktop screen`}
           sizes="(min-width: 1536px) 1220px, 90vw"
-          priority={priority}
         />
       </div>
 
@@ -109,8 +107,7 @@ function Mockup({ project, shot, priority }) {
             shot={shot}
             alt={`${project.title} on a phone`}
             sizes="(min-width: 1536px) 260px, 20vw"
-            priority={priority}
-          />
+            />
         </div>
       )}
     </div>
@@ -135,7 +132,8 @@ function ProjectCarousel() {
   const [visible, setVisible] = useState(false);
   const [held, setHeld] = useState(false);
   const [focused, setFocused] = useState(false);
-  const paused = !visible || held || focused;
+  const [stopped, setStopped] = useState(false);
+  const paused = !visible || held || focused || stopped;
 
   useEffect(() => () => clearTimeout(settleRef.current), []);
 
@@ -220,8 +218,7 @@ function ProjectCarousel() {
       role="region"
       aria-roledescription="carousel"
       aria-label="Recent projects"
-      className="pt-6 pb-16 lg:pt-20"
-      data-aos="fade-up"
+      className="pt-4 pb-16"
       onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={(event) => event.pointerType === "mouse" && setHeld(false)}
       onTouchStart={() => setHeld(true)}
@@ -250,7 +247,7 @@ function ProjectCarousel() {
             aria-label={`${index + 1} of ${projects.length}: ${project.title}`}
             className="w-full shrink-0 snap-center snap-always px-1 sm:px-3"
           >
-            <Mockup project={project} shot={shots[index] || 0} priority={index === 0} />
+            <Mockup project={project} shot={shots[index] || 0} />
           </div>
         ))}
       </div>
@@ -268,14 +265,26 @@ function ProjectCarousel() {
               href={projects[active].url}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-1 inline-block text-sm text-grayLight underline underline-offset-4 hover:no-underline dark:text-white sm:text-base"
+              className="inline-flex min-h-[2.75rem] items-center text-sm text-grayLight underline underline-offset-4 hover:no-underline dark:text-white sm:text-base"
             >
               {projects[active].url.replace("https://", "")}
             </a>
           )}
         </div>
 
-        <div className="flex items-center gap-2 sm:mr-16">
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            className={`${arrowClass} motion-reduce:hidden`}
+            aria-label={stopped ? "Play slideshow" : "Pause slideshow"}
+            onClick={() => setStopped(!stopped)}
+          >
+            {stopped ? (
+              <PlayIcon className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <PauseIcon className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
           <button type="button" className={arrowClass} aria-label="Previous project" onClick={() => goTo(active - 1)}>
             <ChevronLeftIcon className="h-5 w-5" aria-hidden="true" />
           </button>

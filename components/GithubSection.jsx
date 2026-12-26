@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useInView } from "framer-motion";
 import useGithubSync from "../hooks/useGithubSync";
 import styles from "../styles/Github.module.css";
 
@@ -82,9 +81,23 @@ function ContributionGraph({ days, total, loaded }) {
   const panelRef = useRef(null);
   const scrollerRef = useRef(null);
   const [tip, setTip] = useState(null);
-  const inView = useInView(panelRef, { once: true, amount: 0.4 });
+  const [inView, setInView] = useState(false);
   const months = useMemo(() => (loaded ? getMonths(days) : []), [days, loaded]);
   const weeks = Math.ceil(days.length / 7);
+
+  // Light the graph up the first time it is on screen.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setInView(true);
+        observer.disconnect();
+      },
+      { threshold: 0.4 }
+    );
+    observer.observe(panelRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   // Small screens scroll sideways. Start at the newest week.
   useEffect(() => {
@@ -215,7 +228,7 @@ function GithubSection() {
   const stats = useMemo(() => (data ? getStats(data.days) : EMPTY_STATS), [data]);
 
   return (
-    <div id="github" className="scroll-mt-24 mt-20 lg:mt-32">
+    <div id="github" className="scroll-mt-20 mt-20 lg:mt-32">
       {/* Start Heading */}
       <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
         <div>
@@ -250,7 +263,7 @@ function GithubSection() {
           href={PROFILE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 self-start whitespace-nowrap rounded-full border border-[#c177d0] px-5 py-2.5 text-sm text-black transition-colors duration-200 hover:border-[#e0a6ea] hover:bg-violet/10 md:self-auto dark:text-white"
+          className="outline-btn shrink-0 self-start md:self-auto"
         >
           View GitHub profile
         </a>

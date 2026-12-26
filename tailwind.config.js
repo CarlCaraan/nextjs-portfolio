@@ -14,6 +14,9 @@ module.exports = {
         grayLightest: "#cccccc",
         violet: "#805fc2",
         panel: "#f6eee3",
+        dusk: "#221c33",
+        // Violet for text and icons. Set per theme in globals.css for contrast.
+        accent: "rgb(var(--accent) / <alpha-value>)",
       },
     },
     // All Fonts
@@ -21,11 +24,7 @@ module.exports = {
       sans: ["Graphik Regular", "sans-serif"],
       sansSB: ["Graphik Semibold", "sans-serif"],
       sansB: ["Graphik Bold", "sans-serif"],
-      serif: ["Amiri", "sans-serif"],
-      linksR: ["Poppins Regular", "sans-serif"],
-      linksL: ["Poppins Light", "sans-serif"],
-      linksSB: ["Poppins SemiBold", "sans-serif"],
-      linksB: ["Poppins ExtraBold", "sans-serif"],
+      serif: ["Amiri", "serif"],
     },
   },
   plugins: [],
