@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import RotatingImage from "./RotatingImage";
 
 // Images
 import project0 from "../public/images/projects/project0.jpg";
@@ -20,6 +21,18 @@ import project13 from "../public/images/projects/project13.png";
 import project14 from "../public/images/projects/project14.png";
 import project15 from "../public/images/projects/project15.png";
 import project16 from "../public/images/projects/project16.png";
+import fitnanceDesktop from "../public/images/landing_page/fitnance-desktop.png";
+import fitnanceFood from "../public/images/landing_page/fitnance-desktop-food.png";
+import fitnanceMeal from "../public/images/landing_page/fitnance-desktop-meal.png";
+import fitnanceDark from "../public/images/landing_page/fitnance-desktop-dark.png";
+import cloakDesktop from "../public/images/landing_page/cloak-desktop.png";
+import cloakCode from "../public/images/landing_page/cloak-desktop-code.png";
+import cloakSheet from "../public/images/landing_page/cloak-desktop-sheet.png";
+import cloakMail from "../public/images/landing_page/cloak-desktop-mail.png";
+import marketdeskDesktop from "../public/images/landing_page/marketdesk-desktop.png";
+import marketdeskOverview from "../public/images/landing_page/marketdesk-desktop-overview.png";
+import marketdeskNews from "../public/images/landing_page/marketdesk-desktop-news.png";
+import marketdeskExpenses from "../public/images/landing_page/marketdesk-desktop-expenses.png";
 
 // Icons SVG
 const GithubIcon = (props) => (
@@ -189,6 +202,30 @@ function ProjectsSection() {
       demo: "https://matrixsoftwaresolution.vercel.app/",
       github: "https://github.com/CarlCaraan/nextjs-matrix",
     },
+    {
+      id: 17,
+      images: [fitnanceDesktop, fitnanceFood, fitnanceMeal, fitnanceDark],
+      title: "FitNance",
+      subtitle: "Angular, ASP.NET Core, SQL Server",
+      demo: "",
+      github: "https://github.com/CarlCaraan/Angular-FitNance",
+    },
+    {
+      id: 18,
+      images: [cloakDesktop, cloakCode, cloakSheet, cloakMail],
+      title: "Cloak",
+      subtitle: "React, Tailwind, Cloudflare Workers",
+      demo: "",
+      github: "",
+    },
+    {
+      id: 19,
+      images: [marketdeskDesktop, marketdeskOverview, marketdeskNews, marketdeskExpenses],
+      title: "MarketDesk",
+      subtitle: "React, FastAPI, PostgreSQL",
+      demo: "",
+      github: "",
+    },
   ];
 
   const handleContactClick = (e) => {
@@ -291,11 +328,16 @@ function ProjectsSection() {
                     </div>
                     {/* End Overlay */}
                     <div className="group-hover:grayscale group-hover:blur-[1px] duration-300">
-                      <Image
-                        src={project.image}
-                        alt={project.title}
-                        priority={project.id >= 14}
-                      />
+                      {project.images ? (
+                        <RotatingImage
+                          images={project.images}
+                          alt={project.title}
+                          delay={(19 - project.id) * 1000}
+                          priority
+                        />
+                      ) : (
+                        <Image src={project.image} alt={project.title} />
+                      )}
                     </div>
                   </div>
                   <div>

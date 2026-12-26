@@ -1,10 +1,5 @@
 import React from "react";
-import Image from "next/image";
-
-// Images
-import ProjectImage1 from "../public/images/landing_page/Project 1.png";
-import ProjectImage2 from "../public/images/landing_page/Project 2.png";
-import ProjectImage3 from "../public/images/landing_page/Project 3.png";
+import ProjectCarousel from "./ProjectCarousel";
 
 function RecentProjectsSection() {
   const handleViewAllClick = (e) => {
@@ -67,56 +62,7 @@ function RecentProjectsSection() {
         </a>
         {/* End Button */}
 
-        {/* Start Project Grid Container */}
-        <div className="grid grid-cols-8 gap-6 pt-6 lg:pt-24 pb-20">
-          {/* Item 1 */}
-          <div
-            className="col-span-full group relative overflow-hidden shadow-lg"
-            data-aos="fade-up"
-            data-aos-delay="100"
-          >
-            <Image
-              className="border border-white rounded-sm w-full"
-              src={ProjectImage1}
-              alt="project 1"
-              priority
-            />
-            <div className="overlap-title">sdo-laguna.com</div>
-          </div>
-
-          {/* Item 2 */}
-          <div
-            className="col-span-full group relative overflow-hidden shadow-lg row-span-2 md:col-span-5"
-            data-aos="fade-up"
-            data-aos-delay="200"
-          >
-            <Image
-              className="border border-white rounded-sm w-full"
-              src={ProjectImage2}
-              alt="project 2"
-              priority
-            />
-            <div className="overlap-title">
-              lazada clone (reactjs + laravel)
-            </div>
-          </div>
-
-          {/* Item 3 */}
-          <div
-            className="col-span-full group relative overflow-hidden shadow-lg row-span-1 md:col-span-3"
-            data-aos="fade-up"
-            data-aos-delay="300"
-          >
-            <Image
-              className="border border-white rounded-sm w-full"
-              src={ProjectImage3}
-              alt="project 3"
-              priority
-            />
-            <div className="overlap-title">venture (flask)</div>
-          </div>
-        </div>
-        {/* End Project Grid Container */}
+        <ProjectCarousel />
       </div>
       {/* End Container */}
     </section>
