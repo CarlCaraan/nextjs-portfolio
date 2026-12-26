@@ -51,7 +51,7 @@ function RecentProjectsSection() {
         <a
           href="#projects"
           onClick={handleViewAllClick}
-          className="custom-btn group text-lg text-center block w-full mt-12 sm:text-xl lg:mt-8 lg:text-start lg:absolute lg:top-0 lg:right-[6rem] lg:w-32 lg:text-base dark:shadow-none cursor-pointer"
+          className="custom-btn group z-10 text-lg text-center block w-full mt-12 sm:text-xl lg:mt-8 lg:text-start lg:absolute lg:top-0 lg:right-[6rem] lg:w-32 lg:text-base dark:shadow-none cursor-pointer"
         >
           View all{" "}
           <span

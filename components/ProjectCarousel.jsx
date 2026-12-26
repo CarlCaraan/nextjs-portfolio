@@ -14,8 +14,14 @@ import ProjectImage2 from "../public/images/landing_page/Project 2.png";
 import ProjectImage3 from "../public/images/landing_page/Project 3.png";
 
 const projects = [
+  {
+    title: "Cloak",
+    stack: "ReactJS + TypeScript",
+    url: "https://cloak.cloakchat.workers.dev",
+    desktop: cloakDesktop,
+    phone: cloakPhone,
+  },
   { title: "MarketDesk", stack: "ReactJS + FastAPI", desktop: marketdeskDesktop, phone: marketdeskPhone },
-  { title: "Cloak", stack: "ReactJS + Cloudflare Workers", desktop: cloakDesktop, phone: cloakPhone },
   { title: "FitNance", stack: "Angular + ASP.NET Core", desktop: fitnanceDesktop, phone: fitnancePhone },
   { title: "DepEd SDO Laguna", stack: "sdo-laguna.com", desktop: ProjectImage1 },
   { title: "Lazada Clone", stack: "ReactJS + Laravel", desktop: ProjectImage2 },
@@ -153,14 +159,24 @@ function ProjectCarousel() {
         ))}
       </div>
 
-      <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between sm:px-3">
-        <div className="text-center sm:text-left" aria-live="polite">
+      <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-between sm:px-3">
+        <div className="min-h-[6rem] text-center sm:text-left" aria-live="polite">
           <h3 className="font-sansSB text-xl text-grayLight dark:text-white sm:text-2xl">
             {projects[active].title}
           </h3>
           <p className="mt-1 text-sm text-grayLighter dark:text-grayLightest sm:text-base">
             {projects[active].stack}
           </p>
+          {projects[active].url && (
+            <a
+              href={projects[active].url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-1 inline-block text-sm text-grayLight underline underline-offset-4 hover:no-underline dark:text-white sm:text-base"
+            >
+              {projects[active].url.replace("https://", "")}
+            </a>
+          )}
         </div>
 
         <div className="flex items-center gap-2 sm:mr-16">
