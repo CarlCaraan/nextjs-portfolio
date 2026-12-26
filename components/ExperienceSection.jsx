@@ -21,35 +21,42 @@ const SMA = "Santa Maria Academy";
 // Keep these dates the same as the CV.
 const timeline = [
   {
+    type: "Work",
     dates: "Nov 2023 - Present",
-    items: [["Full-Stack .NET Developer", "Philsoft Technologies Group, Inc."]],
+    title: "Full-Stack .NET Developer",
+    place: "Philsoft Technologies Group, Inc.",
+    current: true,
   },
   {
+    type: "Work",
     dates: "Dec 2022 - Sep 2023",
-    items: [["Freelancer", "Matrix Software Solutions PH"]],
+    title: "Freelancer",
+    place: "Matrix Software Solutions PH",
   },
   {
+    type: "Education",
     dates: "2019 - 2023",
-    items: [
-      ["College Graduate (BSIT), Major in Web Development", LSPU],
-      ["College Dean's Lister", LSPU],
-      ["Extension and Training Services (OJT)", LSPU],
-      ["SDO Laguna (Capstone)", LSPU],
+    title: "College Graduate (BSIT), Major in Web Development",
+    place: LSPU,
+    highlights: [
+      "College Dean's Lister",
+      "Extension and Training Services (OJT)",
+      "SDO Laguna (Capstone)",
     ],
   },
   {
+    type: "Education",
     dates: "2017 - 2019",
-    items: [
-      ["Senior High School", SMA],
-      ["Biometrics Arduino (Thesis)", SMA],
-    ],
+    title: "Senior High School",
+    place: SMA,
+    highlights: ["Biometrics Arduino (Thesis)"],
   },
   {
+    type: "Education",
     dates: "2013 - 2017",
-    items: [
-      ["Junior High School", SMA],
-      ["NCAE Topnotcher", SMA],
-    ],
+    title: "Junior High School",
+    place: SMA,
+    highlights: ["NCAE Topnotcher"],
   },
 ];
 
@@ -149,18 +156,34 @@ function ExperienceSection() {
           <div className="mt-12 md:mt-16 lg:mt-20">
             <h3 className="experience-heading">Education &amp; Experience</h3>
 
-            <ol className="mt-12 grid gap-x-8 gap-y-12 md:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-y-16">
-              {timeline.map(({ dates, items }) => (
-                <li key={dates}>
-                  <p className="text-base text-grayLighter dark:text-grayLightest">{dates}</p>
-                  <ul className="mt-4 space-y-5">
-                    {items.map(([title, place]) => (
-                      <li key={title}>
-                        <h4 className="education-title">{title}</h4>
-                        <p className="education-subtitle">{place}</p>
-                      </li>
-                    ))}
-                  </ul>
+            <ol className="timeline">
+              {timeline.map(({ type, dates, title, place, highlights, current }) => (
+                <li key={dates} className="timeline-row">
+                  <div className="md:pt-1">
+                    <p className="font-sansSB text-sm text-accent">{type}</p>
+                    <p className="mt-1 text-base text-grayLighter dark:text-grayLightest">{dates}</p>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className={`timeline-dot ${current ? "timeline-dot-current" : ""}`}
+                  />
+                  <div className="reveal mt-3 md:mt-0">
+                    <h4 className="education-title">{title}</h4>
+                    <p className="education-subtitle mt-1">{place}</p>
+                    {highlights && (
+                      <ul className="mt-4 space-y-2 text-base text-grayLight dark:text-grayLightest">
+                        {highlights.map((highlight) => (
+                          <li key={highlight} className="flex gap-3">
+                            <span
+                              aria-hidden="true"
+                              className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                            />
+                            {highlight}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
                 </li>
               ))}
             </ol>

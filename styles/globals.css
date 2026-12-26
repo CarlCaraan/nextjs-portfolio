@@ -269,6 +269,33 @@
     @apply text-base text-grayLighter
     dark:text-grayLightest;
   }
+  /* One sunset line runs behind all the dots. It is at the left edge on phones,
+     and between the dates and the details from the md size up. */
+  .timeline {
+    --line-x: 0.5rem;
+    @apply relative mx-auto mt-12 max-w-4xl space-y-12 lg:mt-16 lg:space-y-16;
+  }
+  .timeline::before {
+    content: "";
+    left: calc(var(--line-x) - 1px);
+    background: linear-gradient(#8a67d8, #e85a9e 55%, #ffad75);
+    @apply absolute bottom-2 top-2 w-0.5 rounded-full;
+  }
+  .timeline-row {
+    @apply relative pl-10 md:grid md:grid-cols-[11rem_1fr] md:gap-x-24 md:pl-0;
+  }
+  .timeline-dot {
+    left: calc(var(--line-x) - 0.5rem);
+    @apply absolute top-1 h-4 w-4 rounded-full border-2 border-accent bg-panel md:top-2 dark:bg-dusk;
+  }
+  .timeline-dot-current {
+    @apply bg-accent ring-4 ring-accent/30 dark:bg-accent;
+  }
+  @media (min-width: 768px) {
+    .timeline {
+      --line-x: 14rem;
+    }
+  }
   .experience-cert-box {
     @apply flex w-full cursor-zoom-in items-center overflow-hidden rounded-lg shadow ring-1 ring-black/10 transition-shadow
     duration-200 hover:ring-2 hover:ring-accent dark:ring-white/20;
