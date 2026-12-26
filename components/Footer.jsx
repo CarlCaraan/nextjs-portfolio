@@ -1,5 +1,5 @@
 import React from "react";
-import useScrollSpy, { NAV_SECTIONS } from "../hooks/useScrollSpy";
+import { NAV_SECTIONS } from "../hooks/useScrollSpy";
 
 // Icons SVG
 const FacebookIcon = (props) => (
@@ -21,109 +21,56 @@ const LinkedinIcon = (props) => (
   </svg>
 );
 
+const socials = [
+  ["Facebook", "https://www.facebook.com/caraancarl/", FacebookIcon, "h-8 w-8"],
+  ["GitHub", "https://github.com/CarlCaraan", GithubIcon, "h-6 w-6"],
+  ["LinkedIn", "https://www.linkedin.com/in/caraancarlaaron/", LinkedinIcon, "h-6 w-6"],
+];
+
 function Footer() {
-  const activeSection = useScrollSpy();
-
   return (
-    <footer className="mt-8 pb-28" id="footer">
-      {/* Start Container */}
+    <footer className="mt-8 pb-12 lg:pb-16" id="footer">
       <div className="section-container">
-        {/* Horizontal Line */}
-        <div
-          className="border-t-4 border-t-grayLighter w-full dark:border-t-grayLightest"
-        ></div>
+        <div className="h-0.5 rounded-full bg-gradient-to-r from-[#8a67d8] via-[#e85a9e] to-[#ffad75]" />
 
-        {/* Start Flex Container */}
-        <div className="flex flex-col mt-20 lg:flex-row">
-          {/* Start Left Section */}
-          <div className="basis-1/2">
-            <div
-              className="uppercase text-lg text-grayLight text-center lg:text-left dark:text-white"
-            >
-              Follow Me
-            </div>
-            {/* Icon Wrapper Flex */}
-            <div
-              className="flex mt-4 space-x-4 justify-center pb-8 lg:justify-start lg:pb-0"
-            >
-              <a
-                aria-label="Facebook"
-                href="https://www.facebook.com/caraancarl/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div
-                  className="group rounded-full border border-grayLighter p-2 hover:border-accent duration-300 dark:border-grayLightest dark:hover:border-accent"
-                >
-                  <FacebookIcon
-                    className="w-8 fill-grayLighter group-hover:fill-accent duration-300 dark:fill-grayLightest"
-                  />
-                </div>
+        <div className="mt-8 flex flex-col items-center gap-8 lg:mt-12 lg:flex-row-reverse lg:justify-between">
+          {/* The four links always share one row, down to 320px screens */}
+          <nav
+            aria-label="Footer"
+            className="flex w-full max-w-sm justify-between text-sm min-[360px]:text-base lg:w-auto lg:max-w-none lg:gap-x-10 lg:text-lg"
+          >
+            {NAV_SECTIONS.map((id) => (
+              <a key={id} href={`#${id}`} className="nav-link group">
+                {id}
+                <span className="nav-underline" />
               </a>
-              <a
-                aria-label="GitHub"
-                href="https://github.com/CarlCaraan"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div
-                  className="group rounded-full border border-grayLight p-3 hover:border-accent duration-300 dark:border-grayLightest dark:hover:border-accent"
-                >
-                  <GithubIcon
-                    className="w-6 fill-grayLighter group-hover:fill-accent duration-300 dark:fill-grayLightest"
-                  />
-                </div>
-              </a>
-              <a
-                aria-label="LinkedIn"
-                href="https://www.linkedin.com/in/caraancarlaaron/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <div
-                  className="group rounded-full border border-grayLight p-3 hover:border-accent duration-300 dark:border-grayLightest dark:hover:border-accent"
-                >
-                  <LinkedinIcon
-                    className="w-6 fill-grayLighter group-hover:fill-accent duration-300 dark:fill-grayLightest"
-                  />
-                </div>
-              </a>
-            </div>
-          </div>
-          {/* End Left Section */}
+            ))}
+          </nav>
 
-          {/* Start Right Section */}
-          <div className="basis-1/2">
-            {/* Start Footer Flex Links */}
-            <nav
-              aria-label="Footer"
-              className="mt-10 flex flex-wrap justify-center gap-x-8 text-lg lg:justify-end xl:gap-x-12"
-            >
-              {NAV_SECTIONS.map((id) => (
+          <ul aria-label="Social links" className="flex gap-4">
+            {socials.map(([name, href, Icon, size]) => (
+              <li key={name}>
                 <a
-                  key={id}
-                  href={`#${id}`}
-                  aria-current={activeSection === id ? "true" : undefined}
-                  className="nav-link group"
+                  aria-label={name}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex h-12 w-12 items-center justify-center rounded-full border border-grayLighter duration-300 hover:border-accent dark:border-grayLightest dark:hover:border-accent"
                 >
-                  {id}
-                  <span className="nav-underline" />
+                  <Icon
+                    aria-hidden="true"
+                    className={`${size} fill-grayLighter duration-300 group-hover:fill-accent dark:fill-grayLightest`}
+                  />
                 </a>
-              ))}
-            </nav>
-            {/* End Footer Flex Links */}
-          </div>
-          {/* End Right Section */}
+              </li>
+            ))}
+          </ul>
         </div>
-        {/* End Flex Container */}
 
-        <div
-          className="text-grayLight mt-12 text-center text-base lg:text-right lg:text-[22px] dark:text-white"
-        >
+        <p className="mt-8 text-center text-sm text-grayLighter lg:text-left lg:text-base dark:text-grayLightest">
           &copy; C.Caraan {new Date().getFullYear()}
-        </div>
+        </p>
       </div>
-      {/* End Container */}
     </footer>
   );
 }
