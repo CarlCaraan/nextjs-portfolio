@@ -118,8 +118,8 @@ function Mockup({ project, shot, priority }) {
 }
 
 // A project with several screenshots shows each one before the carousel moves on.
-const SHOT_MS = 2500;
-const SINGLE_SHOT_MS = 5000;
+const SHOT_MS = 2000;
+const SINGLE_SHOT_MS = 4000;
 
 const arrowClass =
   "flex h-11 w-11 items-center justify-center rounded-full border border-grayLight/30 text-grayLight transition-colors hover:border-violet hover:bg-violet hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet dark:border-grayLightest/40 dark:text-grayLightest dark:hover:text-white";
