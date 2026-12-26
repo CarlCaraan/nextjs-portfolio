@@ -26,8 +26,8 @@ function HeroSection() {
           </div>
         </div>
 
-        {/* Right Section */}
-        <div className="lg:basis-1/2">
+        {/* Right Section. The fixed width keeps space for the photo while it loads */}
+        <div className="w-[75vw] lg:w-auto lg:basis-1/2">
           <Image
             className="w-3/4 mx-auto md:w-5/6 lg:mr-0"
             src={CarlPNG}
