@@ -67,6 +67,8 @@ function Mockup({ project, priority }) {
   );
 }
 
+const AUTO_NEXT_MS = 5000;
+
 const arrowClass =
   "flex h-11 w-11 items-center justify-center rounded-full border border-grayLight/30 text-grayLight transition-colors hover:border-violet hover:bg-violet hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet dark:border-grayLightest/40 dark:text-grayLightest dark:hover:text-white";
 
@@ -75,6 +77,10 @@ function ProjectCarousel() {
   const settleRef = useRef(null);
   const dragRef = useRef(null);
   const [active, setActive] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const [held, setHeld] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const paused = !visible || held || focused;
 
   useEffect(() => () => clearTimeout(settleRef.current), []);
 
@@ -84,6 +90,22 @@ function ProjectCarousel() {
     setActive(next);
     track.scrollTo({ left: next * track.clientWidth });
   };
+
+  // Wait until the carousel is on screen, so visitors start at the first project.
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.5 });
+    observer.observe(trackRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Every slide change or pause restarts the timer, so each slide gets its full time.
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      if (!document.hidden) goTo(active + 1);
+    }, AUTO_NEXT_MS);
+    return () => clearInterval(timer);
+  }, [active, paused]);
 
   // Follow a swipe once it settles, so quick arrow clicks are not undone midway.
   const handleScroll = () => {
@@ -133,6 +155,13 @@ function ProjectCarousel() {
       aria-label="Recent projects"
       className="pt-6 pb-16 lg:pt-20"
       data-aos="fade-up"
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHeld(true)}
+      onPointerLeave={(event) => event.pointerType === "mouse" && setHeld(false)}
+      onTouchStart={() => setHeld(true)}
+      onTouchEnd={() => setHeld(false)}
+      onTouchCancel={() => setHeld(false)}
+      onFocus={(event) => setFocused(event.target.matches(":focus-visible"))}
+      onBlur={() => setFocused(false)}
     >
       <div
         ref={trackRef}
@@ -160,7 +189,7 @@ function ProjectCarousel() {
       </div>
 
       <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:justify-between sm:px-3">
-        <div className="min-h-[6rem] text-center sm:text-left" aria-live="polite">
+        <div className="min-h-[6rem] text-center sm:text-left" aria-live={paused ? "polite" : "off"}>
           <h3 className="font-sansSB text-xl text-grayLight dark:text-white sm:text-2xl">
             {projects[active].title}
           </h3>
