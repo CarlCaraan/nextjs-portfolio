@@ -104,7 +104,7 @@ function Navbar() {
                       priority
                     />
                   </div>
-                  <span className="job-title">AI | Full-Stack Developer</span>
+                  <span className="job-title whitespace-nowrap md:text-[13px] lg:text-base">AI | Full-Stack Developer</span>
                 </div>
               </div>
             </a>

@@ -1,0 +1,161 @@
+/* The sunset ramp runs from dusk violet to the horizon orange used by the
+   scroll progress bar and the back to top button. */
+.panel {
+  --level-0: #e9dde6;
+  --level-1: #f3b48f;
+  --level-2: #e9749c;
+  --level-3: #a955ae;
+  --level-4: #56338c;
+  --surface: linear-gradient(160deg, #fdf8f2, #f8e6e6);
+  --rim: linear-gradient(120deg, #8a67d8, #e85a9e 55%, #ffad75);
+  --gap: 3px;
+
+  border: 1px solid transparent;
+  background: var(--surface) padding-box, var(--rim) border-box;
+}
+
+:global(html.dark) .panel {
+  --level-0: #2f2943;
+  --level-1: #6245a0;
+  --level-2: #a94fae;
+  --level-3: #f0669f;
+  --level-4: #ffb67f;
+  --surface: linear-gradient(160deg, #1a1729, #2b1c2b);
+}
+
+.scroller {
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* Room for the hover ring, which overflow would clip. */
+  margin: -4px;
+  padding: 4px;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.scroller:focus-visible {
+  outline: 2px solid #c177d0;
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.grid,
+.weekdays {
+  display: grid;
+  gap: var(--gap);
+  grid-template-rows: 1rem repeat(7, minmax(0, 1fr));
+}
+
+.weekdays > span {
+  display: flex;
+  align-items: center;
+  height: 0;
+  align-self: center;
+}
+
+.grid {
+  width: max-content;
+  min-width: 100%;
+  grid-template-columns: repeat(var(--weeks), minmax(12px, 1fr));
+}
+
+.cell {
+  aspect-ratio: 1;
+}
+
+.cell,
+.swatch {
+  border-radius: 22%;
+  background-color: var(--level-0);
+}
+
+.swatch {
+  width: 12px;
+  height: 12px;
+}
+
+.cell[data-level="1"],
+.swatch[data-level="1"] {
+  --lit: var(--level-1);
+}
+.cell[data-level="2"],
+.swatch[data-level="2"] {
+  --lit: var(--level-2);
+}
+.cell[data-level="3"],
+.swatch[data-level="3"] {
+  --lit: var(--level-3);
+}
+.cell[data-level="4"],
+.swatch[data-level="4"] {
+  --lit: var(--level-4);
+}
+
+.swatch {
+  background-color: var(--lit, var(--level-0));
+}
+
+/* Days light up week by week, like city lights at dusk, once the graph is on screen. */
+.grid[data-lit="true"] .cell:not([data-level="0"]) {
+  background-color: var(--lit);
+  animation: light-up 700ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: calc(var(--week) * 18ms);
+}
+
+@keyframes light-up {
+  from {
+    background-color: var(--level-0);
+    transform: scale(0.4);
+  }
+}
+
+@media (hover: hover) {
+  .cell:hover {
+    outline: 2px solid currentColor;
+    outline-offset: 1px;
+  }
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 10;
+  width: 10rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.625rem;
+  color: #ffffff;
+  background: #4d3165;
+  box-shadow: 0 6px 18px rgb(20 12 30 / 35%);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+
+.status {
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background-color: #9a8fa8;
+}
+
+.status[data-live="true"] {
+  background-color: #e85a9e;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grid[data-lit="true"] .cell:not([data-level="0"]),
+  .status[data-live="true"] {
+    animation: none;
+  }
+}

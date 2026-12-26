@@ -6,7 +6,7 @@ import CarlPNG from "../public/images/avatar.png";
 function ContactSection() {
   return (
     <section
-      className="scroll-mt-24 mb-12 sm:mb-24 xl:mb-32 pt-12 lg:pt-20"
+      className="scroll-mt-24 mb-16 sm:mb-24 pt-12 lg:pt-20"
       id="contact"
     >
       <div className="section-container">
@@ -58,7 +58,7 @@ function ContactSection() {
         {/* End Contact Links */}
 
         {/* Start Pre-Footer Heading */}
-        <div className="mt-20 md:mt-32 lg:mt-40 flex flex-col items-center justify-center text-center">
+        <div className="mt-20 lg:mt-32 flex flex-col items-center justify-center text-center">
           <div className="flex items-center justify-center space-x-3 sm:space-x-5 lg:space-x-8">
             <Image
               className="w-[3.5rem] sm:w-[4.5rem] md:w-[5.5rem] lg:w-[6.5rem] xl:w-[7.5rem] bg-slate-100 rounded-full"

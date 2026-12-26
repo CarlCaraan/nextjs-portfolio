@@ -18,7 +18,7 @@ function AboutSection() {
             </div>
           </div>
           <div className="basis-3/5 py-6 md:py-[4vw]">
-            <h3 className="text-base leading-tight text-justify sm:text-[3.6vw] lg:select-none">
+            <h3 className="text-lg leading-tight sm:text-[3.6vw] lg:select-none">
               A developer who solves real-world problems
             </h3>
             <p className="text-sm text-grayLighter mt-5 text-justify md:text-[1.6vw] md:leading-tight md:text-grayLight dark:text-grayLightest">

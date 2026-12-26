@@ -33,7 +33,7 @@ const sortedCertImages = certImages.sort((a, b) => b.id - a.id);
 function ExperienceSection() {
   return (
     <section
-      className="scroll-mt-24 mb-12 sm:mb-24 xl:mb-44 pt-12 lg:pt-20"
+      className="scroll-mt-24 pt-12 lg:pt-20"
       id="experience"
     >
       <div className="section-container">
@@ -44,9 +44,9 @@ function ExperienceSection() {
         {/* End Heading */}
 
         {/* Start Education Section */}
-        <div className="mt-20 md:mt-32">
+        <div className="mt-12 md:mt-20">
           <div className="socket"></div>
-          <div className="mt-12 md:mt-16 lg:mt-24">
+          <div className="mt-12 md:mt-16 lg:mt-20">
             <h3 className="experience-heading">Education & Experience</h3>
 
             {/* Start Flex Container */}
@@ -55,7 +55,7 @@ function ExperienceSection() {
               className="flex flex-col mt-12 gap-4 space-y-12 md:space-y-0 md:flex-row"
             >
               <div className="education-flex-item">
-                <div className="text-base text-grayLightest">2023 - 2027</div>
+                <div className="text-base text-grayLighter dark:text-grayLightest">2023 - 2027</div>
                 <div>
                   <h4 className="education-title">Full-Stack .NET Developer</h4>
                   <p className="education-subtitle">
@@ -65,7 +65,7 @@ function ExperienceSection() {
               </div>
 
               <div className="education-flex-item">
-                <div className="text-base text-grayLightest">2022 - 2023</div>
+                <div className="text-base text-grayLighter dark:text-grayLightest">2022 - 2023</div>
                 <div>
                   <h4 className="education-title">College Graduate (BSIT)</h4>
                   <p className="education-subtitle">
@@ -94,7 +94,7 @@ function ExperienceSection() {
               className="flex flex-col mt-12 gap-4 space-y-12 md:space-y-0 md:flex-row"
             >
               <div className="education-flex-item">
-                <div className="text-base text-grayLightest">2021 - 2022</div>
+                <div className="text-base text-grayLighter dark:text-grayLightest">2021 - 2022</div>
                 <div>
                   <h4 className="education-title">Freelancer</h4>
                   <p className="education-subtitle">
@@ -116,7 +116,7 @@ function ExperienceSection() {
               </div>
 
               <div className="education-flex-item">
-                <div className="text-base text-grayLightest">2017 - 2019</div>
+                <div className="text-base text-grayLighter dark:text-grayLightest">2017 - 2019</div>
                 <div>
                   <h4 className="education-title">Senior Highschool</h4>
                   <p className="education-subtitle">Santa Maria Academy</p>
@@ -130,7 +130,7 @@ function ExperienceSection() {
               </div>
 
               <div className="education-flex-item">
-                <div className="text-base text-grayLightest">2013 - 2017</div>
+                <div className="text-base text-grayLighter dark:text-grayLightest">2013 - 2017</div>
                 <div>
                   <h4 className="education-title">Junior Highschool</h4>
                   <p className="education-subtitle">Santa Maria Academy</p>
@@ -147,18 +147,18 @@ function ExperienceSection() {
         {/* End Education Section */}
 
         {/* Start Certification Section */}
-        <div className="mt-20 md:mt-32">
+        <div className="mt-12 md:mt-20">
           <div className="socket"></div>
-          <div className="mt-12 md:mt-16 lg:mt-24">
+          <div className="mt-12 md:mt-16 lg:mt-20">
             <h3 className="experience-heading">Certifications</h3>
             <h4
-              className="text-grayLightest text-center mt-6 text-sm sm:text-base"
+              className="text-grayLighter dark:text-grayLightest text-center mt-6 text-sm sm:text-base"
             >
               Earned from different online courses out there.
             </h4>
             {/* Start Grid Container */}
             <div
-              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-12 xl:mt-24"
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-12 lg:mt-16"
             >
               {sortedCertImages &&
                 sortedCertImages.map((certImage) => {

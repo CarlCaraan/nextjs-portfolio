@@ -2,6 +2,7 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import RotatingImage from "./RotatingImage";
+import GithubSection from "./GithubSection";
 
 // Images
 import project0 from "../public/images/projects/project0.jpg";
@@ -245,7 +246,7 @@ function ProjectsSection() {
   };
 
   return (
-    <section className="scroll-mt-24 sm:mb-28 pt-12 lg:pt-20" id="projects">
+    <section className="scroll-mt-24 pt-12 lg:pt-20" id="projects">
       <div className="section-container">
         {/* Start Heading */}
         <div className="mt-12 lg:mt-24">
@@ -264,7 +265,7 @@ function ProjectsSection() {
         {/* End Heading */}
 
         {/* Start Project Grid Container */}
-        <div className="grid grid-cols-1 gap-8 mt-12 lg:mt-24 xl:mt-40 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-12 mt-12 lg:mt-20 lg:grid-cols-2 lg:gap-x-10 lg:gap-y-16">
           {projects &&
             projects
               .sort((a, b) => b.id - a.id)
@@ -273,9 +274,9 @@ function ProjectsSection() {
                   data-aos="zoom-in"
                   data-aos-delay="200"
                   key={project.id}
-                  className="flex flex-col space-y-6 mb-6 group xl:space-y-12"
+                  className="flex flex-col space-y-6 group xl:space-y-8"
                 >
-                  <div className="project_image-box relative">
+                  <div className="project_image-box relative aspect-[2/1] overflow-hidden">
                     {/* Start Overlay */}
                     <div
                       className="opacity-0 absolute bottom-0 left-0 right-0 items-center justify-center h-0
@@ -327,7 +328,7 @@ function ProjectsSection() {
                       </div>
                     </div>
                     {/* End Overlay */}
-                    <div className="group-hover:grayscale group-hover:blur-[1px] duration-300">
+                    <div className="h-full group-hover:grayscale group-hover:blur-[1px] duration-300">
                       {project.images ? (
                         <RotatingImage
                           images={project.images}
@@ -336,7 +337,11 @@ function ProjectsSection() {
                           priority
                         />
                       ) : (
-                        <Image src={project.image} alt={project.title} />
+                        <Image
+                          src={project.image}
+                          alt={project.title}
+                          className="h-full w-full object-cover object-top"
+                        />
                       )}
                     </div>
                   </div>
@@ -349,16 +354,19 @@ function ProjectsSection() {
         </div>
         {/* End Project Grid Container */}
 
+        {/* GitHub Contributions */}
+        <GithubSection />
+
         {/* Start Post Project Section */}
         <div
-          className="mt-24 mb-0 text-center text-black sm:mt-48 sm:mb-8 dark:text-white"
+          className="mt-20 text-center text-black lg:mt-32 dark:text-white"
         >
           <h3 className="text-2xl font-sansSB mb-12 sm:text-5xl">
             Feeling strong?
             <br /> Let&#39;s get to work!
           </h3>
 
-          <div className="flex flex-col space-y-8 sm:space-y-16">
+          <div className="flex flex-col space-y-8 sm:space-y-12">
             <div>
               <a
                 className="text-base font-sansSB underline hover:no-underline sm:text-xl cursor-pointer"

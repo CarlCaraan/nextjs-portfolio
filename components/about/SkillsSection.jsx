@@ -126,7 +126,7 @@ function SkillTile({ name, logo, showLabel }) {
 function SkillsSection({ props }) {
   return (
     <section
-      className="mt-12 sm:mb-28
+      className="mt-12
       lg:mt-0"
       id="skills"
     >
