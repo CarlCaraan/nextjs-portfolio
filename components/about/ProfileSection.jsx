@@ -9,29 +9,19 @@ import CarlPNG from "../../public/images/avatar.png";
 
 const details = [
   [
-    "Areas of Expertise",
+    "Core Expertise",
     [
-      "LLM integration and API development with Python and FastAPI",
-      "Enterprise application development with .NET and Angular",
+      "Enterprise applications with .NET, C#, and Angular",
+      "LLM integration and APIs with Python and FastAPI",
+      "SQL Server design, query optimization, and reporting",
       "Azure deployments and CI/CD with GitHub Actions",
-      "REST APIs, SQL Server optimization, and reporting",
-      "Requirements analysis and production support",
     ],
   ],
   [
     "Interests",
     [
-      "Software architecture and process automation",
-      "AI-assisted software development",
-      "AI Automation workflows",
+      "Software architecture",
       "Stock market analysis and trading",
-    ],
-  ],
-  [
-    "Education",
-    [
-      "Bachelor of Science in Information Technology",
-      "Laguna State Polytechnic University",
     ],
   ],
 ];
@@ -50,9 +40,9 @@ function ProfileSection() {
                   Carl Aaron D. Caraan
                 </h4>
 
-                <dl className="mt-10 flex flex-col gap-8">
+                <dl className="mt-8 flex flex-col gap-7 lg:mt-10 lg:gap-8">
                   {details.map(([label, items]) => (
-                    <div key={label} className="flex gap-4">
+                    <div key={label} className="flex flex-col gap-2 sm:flex-row sm:gap-4">
                       <dt className="basis-2/5 text-base text-black sm:text-xl dark:text-white">
                         {label}
                       </dt>

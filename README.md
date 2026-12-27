@@ -31,7 +31,7 @@ Vercel deploys every push to `master`.
 | Project cards | `projects` in `components/ProjectsSection.jsx`. Leave out `demo` or `code` when there is no public link, and that button is hidden |
 | Homepage carousel | `projects` in `components/ProjectCarousel.jsx` |
 | Work, school, and certificates | `timeline` and `certificates` in `components/ExperienceSection.jsx`. Keep the dates the same as the CV |
-| Skills | `skillGroups` in `components/about/SkillsSection.jsx` |
+| Skills | `skillGroups`, `aiCapabilities`, `aiTools`, and `rustReasons` in `components/about/SkillsSection.jsx` |
 | CV | the PDF in `public/downloads`. Its file name is used in `Navbar.jsx` and `SkillsSection.jsx` |
 | Page title, description, and link preview | `components/Meta.jsx` and `public/images/og.jpg` |
 | Colors and shared button styles | `tailwind.config.js` and `styles/globals.css` |

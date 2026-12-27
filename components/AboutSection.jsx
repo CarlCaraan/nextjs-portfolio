@@ -15,11 +15,12 @@ function AboutSection() {
           </div>
           <div className="basis-3/5 py-6 md:py-[4vw]">
             <h3 className="text-xl leading-tight [text-wrap:balance] sm:text-[3.6vw]">
-              A developer who solves real-world problems
+              Full-stack engineering and applied AI
             </h3>
             <p className="mt-5 text-base text-grayLight md:text-lg xl:text-[1.6vw] xl:leading-tight dark:text-grayLightest">
-              I am seeking a role where I can apply my technical skills to solve
-              meaningful problems and contribute to impactful projects.
+              I take software from requirements and system design through
+              deployment and production support, with experience serving
+              financial, government, and cooperative institutions.
             </p>
           </div>
         </div>

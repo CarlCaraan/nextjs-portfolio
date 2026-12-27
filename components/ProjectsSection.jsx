@@ -40,23 +40,31 @@ const projects = [
     images: [cloakDesktop, cloakCode, cloakSheet, cloakMail],
     title: "Cloak",
     stack: "React, TypeScript, Tailwind CSS",
+    description:
+      "End-to-end encrypted group chat with no accounts. Messages and media are encrypted in the browser with the Web Crypto API, so the server cannot read them.",
     demo: "https://cloak.cloakchat.workers.dev",
   },
   {
     images: [marketdeskDesktop, marketdeskOverview, marketdeskNews, marketdeskExpenses],
     title: "MarketDesk",
     stack: "React, FastAPI, PostgreSQL",
+    description:
+      "An investing and stock research workspace. It combines portfolio tracking and validated market data with chart analysis powered by RAG and local language models.",
   },
   {
     images: [fitnanceDesktop, fitnanceFood, fitnanceMeal, fitnanceDark],
     title: "FitNance",
     stack: "Angular, ASP.NET Core, SQL Server",
+    description:
+      "A fitness, nutrition, and savings planner with personalized daily targets, meal plans, and custom themes. JWT secures the API, and GitHub Actions workflows handle CI/CD for Azure.",
     code: "https://github.com/CarlCaraan/Angular-FitNance",
   },
   {
     images: [project16],
     title: "Matrix Software Solution",
     stack: "Next.js, Tailwind CSS",
+    description:
+      "A responsive company website that presents the products, solutions, and services of a software start-up in Laguna.",
     demo: "https://matrixsoftwaresolution.vercel.app/",
     code: "https://github.com/CarlCaraan/nextjs-matrix",
   },
@@ -64,6 +72,8 @@ const projects = [
     images: [project15],
     title: "Project Blog App",
     stack: "React, CSS, Firebase",
+    description:
+      "A collaborative project board where signed-in users create projects, assign teammates, comment, and see who is online.",
     demo: "https://reactjs-blog-chatapp.web.app/",
     code: "https://github.com/CarlCaraan/reactjs-blog-chatapp",
   },
@@ -71,6 +81,8 @@ const projects = [
     images: [project14],
     title: "Pokeflip Card Game",
     stack: "React, Tailwind CSS",
+    description:
+      "A browser memory game that challenges players to match every pair of cards within a limited number of turns.",
     demo: "https://pokeflip-game.netlify.app/",
     code: "https://github.com/CarlCaraan/reactjs-pokeflip",
   },
@@ -78,83 +90,111 @@ const projects = [
     images: [project13],
     title: "DepEd SDO Laguna",
     stack: "Laravel, Bootstrap, SQL",
+    description:
+      "My capstone project: a centralized database system for a schools division office, covering personal data sheets, service records, and document requests.",
     code: "https://github.com/CarlCaraan/laravel9-sdo",
   },
   {
     images: [project12],
     title: "Gym Reservation System",
     stack: "Laravel, Bootstrap, SQL",
+    description:
+      "A gym management platform that brings bookings, appointments, equipment inventory, and income tracking into one system.",
     code: "https://github.com/CarlCaraan/laravel9-gym",
   },
   {
     images: [project11],
     title: "School Information System",
     stack: "PHP, Bootstrap, SQL",
+    description:
+      "A university website with news and events, school information, and user accounts.",
   },
   {
     images: [project10],
     title: "Loaning Management System",
     stack: "PHP, Bootstrap, SQL",
+    description:
+      "An admin system for lending operations that centralizes customer registration, loan records, and internal chat.",
     code: "https://github.com/CarlCaraan/corephp-aw01-project",
   },
   {
     images: [project9],
     title: "Lazapee ECommerce Website",
     stack: "React, Laravel, CSS Modules",
+    description:
+      "A progressive web app for online shopping, with a React storefront and a Laravel API for products, carts, orders, reviews, and notifications.",
     code: "https://github.com/CarlCaraan/laravel8-react-ecommerce",
   },
   {
     images: [project8],
     title: "School Management System",
     stack: "Laravel, Bootstrap, SQL",
+    description:
+      "A school administration system covering enrollment, attendance, grades, fees, payroll, and printable reports.",
     code: "https://github.com/CarlCaraan/laravel8-school-management-system",
   },
   {
     images: [project7],
     title: "Online Employment System",
     stack: "Flask, Bootstrap, SQLite",
+    description:
+      "A job platform where companies publish openings and applicants browse them, with an admin panel for users and posts.",
     code: "https://github.com/CarlCaraan/flask-employment-management",
   },
   {
     images: [project6],
     title: "Content Management System",
     stack: "Laravel, Bootstrap, SQL",
+    description:
+      "A content management system that lets administrators update sliders, brands, categories, and contact messages without touching code.",
     code: "https://github.com/CarlCaraan/laravel8-cms",
   },
   {
     images: [project5],
     title: "Online News Portal",
     stack: "Laravel, Bootstrap, SQL",
+    description:
+      "A news publishing platform with categories, tags, user accounts, and recoverable deleted posts.",
     code: "https://github.com/CarlCaraan/laravel5-news-portal",
   },
   {
     images: [project4],
     title: "Business Permit Registration",
     stack: "PHP, JavaScript, Bootstrap",
+    description:
+      "An online permit application system with PDF submission, email verification, and an approval workflow for administrators.",
     code: "https://github.com/CarlCaraan/corephp-business-permit-registration",
   },
   {
     images: [project3],
     title: "Social Media App",
     stack: "PHP, JavaScript, CSS",
+    description:
+      "A social network with posts, comments, likes, friend requests, private messages, and notifications.",
     code: "https://github.com/CarlCaraan/corephp-socialmedia-website",
   },
   {
     images: [project2],
     title: "Keyboard Shop",
     stack: "HTML, Bulma CSS, JavaScript",
+    description:
+      "A responsive storefront design for a mechanical keyboard brand, built with Bulma.",
     demo: "https://ikkawgears.netlify.app/",
     code: "https://github.com/CarlCaraan/Theme-Project-Bulma-KeyboardShop",
   },
   {
     images: [project1],
-    title: "Booking Management System",
+    title: "Water Billing Management System",
     stack: "Flask, Bootstrap, SQLite",
+    description:
+      "A billing portal where water consumers review their statements and download receipts.",
   },
   {
     images: [project0],
     title: "SB Information System",
     stack: "PHP, Bootstrap, MySQL",
+    description:
+      "An information system for a Sangguniang Bayan (municipal council) that presents its services and officials online.",
   },
 ];
 
@@ -198,6 +238,9 @@ function ProjectCard({ project, index, hidden }) {
       </div>
       <h3 className="project_title mt-6">{project.title}</h3>
       <p className="project_subtitle">{project.stack}</p>
+      <p className="mt-3 max-w-[60ch] text-base leading-relaxed text-grayLight dark:text-grayLightest">
+        {project.description}
+      </p>
       <ProjectLinks project={project} className="mt-4 flex gap-3" />
     </li>
   );
@@ -220,10 +263,9 @@ function ProjectsSection() {
         <div className="mt-12 lg:mt-24">
           <h2 className="big-heading-text">Latest Projects</h2>
           <p className="mt-6 max-w-[65ch] text-base leading-normal text-grayLight sm:text-lg lg:mt-12 dark:text-grayLightest">
-            A selection of projects showcasing how I adapt to client needs and
-            solve real-world problems through web applications. The results
-            include systems for managing bookings, registrations, and school
-            information, designed to support more efficient workflows.
+            From encrypted messaging and AI-powered research to government and
+            school systems, these projects cover a wide range of users and
+            technologies.
           </p>
         </div>
         {/* End Heading */}

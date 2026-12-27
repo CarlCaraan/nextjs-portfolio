@@ -17,14 +17,13 @@ function ContactSection() {
           <h3
             className="text-lg font-sansSB text-black sm:text-2xl mt-8 lg:mt-10 dark:text-white text-center"
           >
-            Ready to work together? Let&#39;s talk.
+            Have a role to fill or a system to build?
           </h3>
           <p
             className="mt-4 text-base lg:text-lg xl:text-xl text-grayLight dark:text-grayLightest text-center mx-auto max-w-2xl leading-relaxed"
           >
-            I&#39;m always open to discussing new opportunities and
-            collaborating with creative minds. Contact me to learn more about my
-            services and availability.
+            I am open to new opportunities and client projects. Tell me what
+            you are working on, and let&#39;s talk about how I can help.
           </p>
         </div>
         {/* End Heading */}

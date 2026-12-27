@@ -15,6 +15,9 @@ function HeroSection() {
             <span className="font-sansSB">Software Engineer</span> based in Laguna,
             Philippines
           </p>
+          <p className="mx-auto mt-4 max-w-[52ch] text-center text-base leading-relaxed text-grayLight lg:mx-0 lg:text-start lg:text-lg dark:text-grayLightest">
+            I build enterprise platforms and AI-powered applications.
+          </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 sm:mt-12 lg:justify-start">
             <a href="#projects" className="solid-btn">

@@ -26,22 +26,33 @@ const timeline = [
     title: "Full-Stack .NET Developer",
     place: "Philsoft Technologies Group, Inc.",
     current: true,
+    highlights: [
+      "Own multiple business systems from requirements gathering and system design to deployment and production support.",
+      "Build and maintain accounting, savings and loan, payroll, billing, real estate, and document tracking systems.",
+      "Develop web applications and APIs with Angular, ASP.NET Core, and C#, and maintain solutions in Web Forms and VB6.",
+      "Optimize SQL queries and stored procedures, and deliver business reports with SAP Crystal Reports.",
+      "Mentor trainees and newly hired developers in technical skills and development best practices.",
+    ],
   },
   {
     type: "Work",
     dates: "Dec 2022 - Sep 2023",
-    title: "Freelancer",
+    title: "Freelance Laravel and PHP Developer",
     place: "Matrix Software Solutions PH",
+    highlights: [
+      "Delivered client websites and web-based software as a full-stack developer, working independently and with a team.",
+      "Built booking and appointment systems with Laravel and SQL.",
+    ],
   },
   {
     type: "Education",
     dates: "2019 - 2023",
-    title: "College Graduate (BSIT), Major in Web Development",
+    title: "BS in Information Technology, Major in Web Development",
     place: LSPU,
     highlights: [
-      "College Dean's Lister",
-      "Extension and Training Services (OJT)",
-      "SDO Laguna (Capstone)",
+      "Dean's Lister",
+      "On-the-job training at Extension and Training Services",
+      "Capstone: DepEd SDO Laguna Centralized Database System",
     ],
   },
   {
@@ -49,7 +60,7 @@ const timeline = [
     dates: "2017 - 2019",
     title: "Senior High School",
     place: SMA,
-    highlights: ["Biometrics Arduino (Thesis)"],
+    highlights: ["Thesis: Arduino-based biometric attendance system"],
   },
   {
     type: "Education",
@@ -197,7 +208,7 @@ function ExperienceSection() {
           <div className="mt-12 md:mt-16 lg:mt-20">
             <h3 className="experience-heading">Certifications</h3>
             <p className="mt-6 text-center text-base text-grayLighter dark:text-grayLightest">
-              Earned from online courses and on-the-job training.
+              Training completed through online courses and on-the-job experience.
             </p>
             <Certificates />
           </div>

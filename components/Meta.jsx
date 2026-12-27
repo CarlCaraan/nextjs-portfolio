@@ -4,7 +4,7 @@ import Head from "next/head";
 const SITE = "https://carlcaraan.vercel.app/";
 const TITLE = "Carl Caraan | AI & Full-Stack Developer";
 const DESCRIPTION =
-  "Portfolio of Carl Caraan, a full-stack developer from Laguna, Philippines. Enterprise web apps with .NET, Angular, and SQL Server, plus AI integration with Python and FastAPI.";
+  "Carl Caraan is a full-stack developer in Laguna, Philippines, building enterprise apps with .NET and Angular and AI integrations with Python. Specializes in reverse engineering with Rust.";
 
 // Search result and link preview details for the home page.
 function Meta() {

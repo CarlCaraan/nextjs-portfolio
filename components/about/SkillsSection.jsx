@@ -37,6 +37,52 @@ import python from "../../public/images/about/python.svg";
 import fastapi from "../../public/images/about/fastapi.svg";
 import postgresql from "../../public/images/about/postgresql.svg";
 import ollama from "../../public/images/about/ollama.svg";
+import rust from "../../public/images/about/rust.svg";
+import typescript from "../../public/images/about/typescript.svg";
+
+// Keep every claim here backed by a real project or the CV.
+const aiCapabilities = [
+  [
+    "LLM integration",
+    "I connect language models to full-stack products through Python and FastAPI services. In MarketDesk, a multimodal model reads stock charts and news and returns structured results to a React interface.",
+  ],
+  [
+    "RAG and local models",
+    "I ground model answers in retrieved data and keep their sources attached. MarketDesk runs its models locally through Ollama, so chart screenshots and prompts are not sent to a cloud AI provider.",
+  ],
+  [
+    "Prompt engineering",
+    "I write prompts as specifications, with clear roles, constraints, reference examples, and output schemas. Retrieved content is treated as evidence, never as instructions.",
+  ],
+  [
+    "AI-assisted development",
+    "I use coding assistants for planning, implementation, debugging, testing, and documentation. I stay responsible for the architecture, the review, and the final code.",
+  ],
+  [
+    "Workflow automation",
+    "I turn repetitive steps into dependable pipelines, from collecting and filtering market news to building and deploying applications with GitHub Actions.",
+  ],
+  [
+    "Output validation",
+    "I check model output in code before anyone relies on it, and the application says so clearly when the evidence is insufficient.",
+  ],
+];
+
+// These describe the language itself, not specific reverse engineering projects.
+const rustReasons = [
+  [
+    "Low-level control",
+    "Rust works directly with bytes, memory layouts, and native interfaces, the same level at which compiled software operates.",
+  ],
+  [
+    "Memory safety",
+    "Safe Rust prevents common memory errors at compile time, which matters when a tool has to parse unfamiliar or malformed data.",
+  ],
+  [
+    "Native performance",
+    "Rust compiles to native code without a garbage collector, a strong fit for fast, self-contained analysis tools.",
+  ],
+];
 
 const skillGroups = [
   {
@@ -60,6 +106,7 @@ const skillGroups = [
       ["CSS", css],
       ["Sass", sass],
       ["JavaScript", javascript],
+      ["TypeScript", typescript, true],
       ["jQuery", jquery],
     ],
   },
@@ -95,19 +142,47 @@ const skillGroups = [
       ["Tailwind CSS", tailwind],
     ],
   },
-  {
-    title: "AI Development Tools",
-    wide: true,
-    skills: [
-      ["Claude", claude, true],
-      ["Codex", codex, true],
-      ["Antigravity", antigravity, true],
-      ["Gemini", gemini, true],
-      ["GitHub Copilot", githubCopilot, true],
-      ["Ollama", ollama, true],
-    ],
-  },
 ];
+
+const aiTools = [
+  ["Claude", claude, true],
+  ["Codex", codex, true],
+  ["Antigravity", antigravity, true],
+  ["Gemini", gemini, true],
+  ["GitHub Copilot", githubCopilot, true],
+  ["Ollama", ollama, true],
+];
+
+function CapabilityList({ items }) {
+  return (
+    <dl className="grid gap-x-10 gap-y-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-y-8">
+      {items.map(([name, text]) => (
+        <div key={name}>
+          <dt className="font-sansSB text-lg text-black dark:text-white">{name}</dt>
+          <dd className="mt-2 text-base leading-relaxed text-grayLight dark:text-grayLightest">
+            {text}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function Specialization({ title, intro, children }) {
+  return (
+    <div className="custom-border-dashed reveal md:col-span-2">
+      <div className="sm:p-3 lg:p-5">
+        <h4 className="font-serif text-2xl text-black md:text-3xl lg:text-4xl dark:text-white">
+          {title}
+        </h4>
+        <p className="mb-8 mt-3 max-w-[70ch] text-base leading-relaxed text-grayLight lg:text-lg dark:text-grayLightest">
+          {intro}
+        </p>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 function SkillTile({ name, logo, showLabel }) {
   return (
@@ -133,12 +208,8 @@ function SkillsSection() {
           {/* End About Heading */}
 
           <p className="col-start-1 col-span-9 max-w-[70ch] justify-self-start py-6 text-base text-black sm:text-xl md:col-start-2 md:py-12 lg:text-2xl dark:text-white">
-            I build enterprise web applications and integrate AI capabilities to
-            solve real-world problems. My work combines .NET, Angular, and SQL
-            Server with Python, FastAPI, and LLM integration. From system design
-            and API development to database optimization, Azure deployments, and
-            CI/CD, I focus on delivering reliable software that supports
-            efficient workflows.
+            The specializations, languages, and tools I use to turn
+            requirements into reliable, maintainable software.
           </p>
         </div>
         {/* End Grid Container */}
@@ -150,15 +221,35 @@ function SkillsSection() {
       >
         <div className="section-container-fluid">
           <div className="mx-auto grid max-w-6xl gap-4 md:grid-cols-2 md:gap-6">
-            {skillGroups.map(({ title, skills, wide }) => (
-              <div
-                key={title}
-                className={`custom-border-dashed reveal ${wide ? "md:col-span-2" : ""}`}
-              >
+            <Specialization
+              title="AI Engineering"
+              intro="I treat AI as an engineering discipline: a clear use case, a well-designed integration, and results that can be checked."
+            >
+              <CapabilityList items={aiCapabilities} />
+              <h5 className="skills-heading mt-10">AI tools I work with</h5>
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+                {aiTools.map(([name, logo, showLabel]) => (
+                  <SkillTile key={name} name={name} logo={logo} showLabel={showLabel} />
+                ))}
+              </ul>
+            </Specialization>
+
+            <Specialization
+              title="Reverse Engineering"
+              intro="I specialize in working backward from how software behaves to how it is built. Rust is the language I pair with this work."
+            >
+              <div className="flex flex-col gap-8 md:flex-row md:gap-10">
+                <ul className="w-32 shrink-0">
+                  <SkillTile name="Rust" logo={rust} showLabel />
+                </ul>
+                <CapabilityList items={rustReasons} />
+              </div>
+            </Specialization>
+
+            {skillGroups.map(({ title, skills }) => (
+              <div key={title} className="custom-border-dashed reveal">
                 <h4 className="skills-heading">{title}</h4>
-                <ul
-                  className={`grid grid-cols-2 gap-3 sm:grid-cols-3 ${wide ? "md:grid-cols-6" : ""}`}
-                >
+                <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                   {skills.map(([name, logo, showLabel]) => (
                     <SkillTile key={name} name={name} logo={logo} showLabel={showLabel} />
                   ))}
