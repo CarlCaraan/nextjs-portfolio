@@ -17,9 +17,6 @@ function QuoteSection() {
         >
           &quot;With great technology comes great innovation.&quot;
         </blockquote>
-        <p className="mt-16 text-center text-xl lg:text-3xl font-sansSB text-black dark:text-white">
-          Claude
-        </p>
       </div>
       {/* End Container */}
     </section>
