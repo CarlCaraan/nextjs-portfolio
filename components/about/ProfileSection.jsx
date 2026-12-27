@@ -17,9 +17,11 @@ const details = [
       "Azure deployments and CI/CD with GitHub Actions",
     ],
   ],
+  ["Top Languages", ["C#", "Python", "Rust"]],
   [
     "Interests",
     [
+      "Reverse engineering",
       "Software architecture",
       "Stock market analysis and trading",
     ],
