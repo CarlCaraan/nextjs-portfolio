@@ -20,6 +20,20 @@ const LinkedinIcon = (props) => (
     />
   </svg>
 );
+const CoffeeIcon = (props) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="1.75"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    xmlns="http://www.w3.org/2000/svg"
+    {...props}
+  >
+    <path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zM17 10.5h1a2.75 2.75 0 0 1 0 5.5h-1M8 3v2.5M12.5 3v2.5" />
+  </svg>
+);
 
 const socials = [
   ["Facebook", "https://www.facebook.com/caraancarl/", FacebookIcon, "h-8 w-8"],
@@ -67,9 +81,18 @@ function Footer() {
           </ul>
         </div>
 
-        <p className="mt-8 text-center text-sm text-grayLighter lg:text-left lg:text-base dark:text-grayLightest">
-          &copy; C.Caraan {new Date().getFullYear()}
-        </p>
+        <div className="mt-8 flex flex-col items-center gap-2 text-sm text-grayLighter lg:flex-row lg:justify-between lg:text-base dark:text-grayLightest">
+          <p>&copy; C.Caraan {new Date().getFullYear()}</p>
+          <a
+            href="https://buymeacoffee.com/plousious"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-[2.75rem] items-center gap-2 transition-colors duration-300 hover:text-accent"
+          >
+            <CoffeeIcon aria-hidden="true" className="h-5 w-5" />
+            Buy me a coffee
+          </a>
+        </div>
       </div>
     </footer>
   );
